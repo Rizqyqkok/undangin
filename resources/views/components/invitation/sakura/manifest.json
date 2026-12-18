@@ -1,0 +1,36 @@
+{
+  "name": "Sakura Bloom",
+  "category": "Elegan",
+  "description": "Nuansa blush pink dengan ornamen bunga sakura yang lembut dan romantis.",
+  "is_premium": false,
+  "sort": 1,
+  "schema": { "extends": "base" },
+  "sample_data": {
+    "type": "wedding",
+    "couple": {
+      "order": "groom_first",
+      "groom": { "name": "Dimas Pradipta, S.T.", "nickname": "Dimas", "instagram": "dimas.pradipta" },
+      "bride": { "name": "Rina Ayu Lestari, S.Psi.", "nickname": "Rina", "instagram": "rina.ayu" }
+    },
+    "parents": {
+      "groom": { "father": "H. Bambang Sutrisno", "mother": "Hj. Sri Wahyuni", "child_order": "Putra kedua" },
+      "bride": { "father": "Ir. Agus Salim", "mother": "Dewi Kartika", "child_order": "Putri pertama" }
+    },
+    "quote": {
+      "text": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya.",
+      "source": "QS. Ar-Rum: 21"
+    },
+    "events": [
+      { "type": "akad", "name": "Akad Nikah", "date": "2027-02-14", "time_start": "08:00", "time_end": "10:00", "timezone": "WIB", "venue": "Masjid Agung Al-Azhar", "address": "Jl. Sisingamangaraja, Kebayoran Baru, Jakarta Selatan", "map_url": "https://maps.google.com/?q=Masjid+Agung+Al-Azhar" },
+      { "type": "resepsi", "name": "Resepsi", "date": "2027-02-14", "time_start": "11:00", "time_end": "14:00", "timezone": "WIB", "venue": "Gedung Sasana Kriya", "address": "Taman Mini Indonesia Indah, Jakarta Timur", "map_url": "https://maps.google.com/?q=Sasana+Kriya+TMII" }
+    ],
+    "envelope": {
+      "accounts": [
+        { "bank": "BCA", "number": "1234567890", "holder": "Rina Ayu Lestari" },
+        { "bank": "Mandiri", "number": "0987654321", "holder": "Dimas Pradipta" }
+      ],
+      "address": "Jl. Melati No. 12, Kebayoran Baru, Jakarta Selatan 12110"
+    },
+    "sections": { "quote": true, "couple": true, "parents": true, "countdown": true, "events": true, "gallery": true, "rsvp": true, "wishes": true, "envelope": true, "music": true }
+  }
+}

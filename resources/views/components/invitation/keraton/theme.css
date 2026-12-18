@@ -1,0 +1,30 @@
+.t-keraton {
+    --bg-outer: #0b1f17;
+    --bg: #12301f;
+    --bg-alt: #0e2619;
+    --ink: #f3ead2;
+    --muted: #c9bc95;
+    --accent: #d4af37;
+    --accent-ink: #1b1405;
+    --card: #173a27;
+    --line: rgba(212, 175, 55, .28);
+    --heading: #e9cd73;
+    --font-display: "Cinzel", "Trajan Pro", "Cormorant Garamond", Georgia, serif;
+    --cover-bg: radial-gradient(90% 60% at 50% 40%, #1d4a31 0%, #12301f 60%, #0b1f17 100%);
+    --cover-ink: #f3ead2;
+}
+.t-keraton .inv-cover { overflow: hidden; border-bottom: 3px double var(--accent); }
+.t-keraton .inv-names { color: var(--heading); text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+.t-keraton .inv-eyebrow { color: var(--accent); }
+.t-keraton .kr-gunungan { width: 92px; color: var(--accent); margin-bottom: 1rem; display: block; }
+.t-keraton .kr-kawung { position: absolute; width: 140px; color: var(--accent); opacity: .25; pointer-events: none; }
+.t-keraton .kr-kawung--l { top: 6%; left: -50px; }
+.t-keraton .kr-kawung--r { bottom: 6%; right: -50px; }
+.t-keraton .kr-band { height: 18px; background: repeating-linear-gradient(45deg, var(--accent) 0 2px, transparent 2px 10px), repeating-linear-gradient(-45deg, var(--accent) 0 2px, transparent 2px 10px); opacity: .35; }
+.t-keraton .inv-card { box-shadow: 0 0 0 1px var(--line), 0 20px 40px -25px #000; }
+.t-keraton .inv-input { background: #0f2a1b; border-color: var(--line); }
+.t-keraton .inv-wish { background: #0f2a1b; }
+.t-keraton .inv-countdown div { background: #0f2a1b; }
+.t-keraton .inv-person__photo { border-color: var(--accent); }
+.t-keraton .inv-alert--error { background: #3a1414; color: #ffd6d6; border-color: #6b2525; }
+.t-keraton .inv-footer { background: #0b1f17; }

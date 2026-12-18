@@ -1,0 +1,67 @@
+{
+  "fields": {
+    "type": {"type": "enum", "values": ["wedding", "event"], "required": true, "label": "Jenis acara"},
+
+    "couple.order": {"type": "enum", "values": ["groom_first", "bride_first"], "label": "Urutan nama"},
+    "couple.groom.name": {"type": "string", "max": 100, "required": "type=wedding", "label": "Nama lengkap mempelai pria"},
+    "couple.groom.nickname": {"type": "string", "max": 30, "label": "Nama panggilan mempelai pria"},
+    "couple.groom.instagram": {"type": "string", "max": 40, "label": "Instagram mempelai pria"},
+    "couple.groom.photo": {"type": "media", "collection": "groom", "label": "Foto mempelai pria"},
+    "couple.bride.name": {"type": "string", "max": 100, "required": "type=wedding", "label": "Nama lengkap mempelai wanita"},
+    "couple.bride.nickname": {"type": "string", "max": 30, "label": "Nama panggilan mempelai wanita"},
+    "couple.bride.instagram": {"type": "string", "max": 40, "label": "Instagram mempelai wanita"},
+    "couple.bride.photo": {"type": "media", "collection": "bride", "label": "Foto mempelai wanita"},
+
+    "host.title": {"type": "string", "max": 100, "required": "type=event", "label": "Judul acara"},
+    "host.name": {"type": "string", "max": 100, "required": "type=event", "label": "Nama tuan rumah"},
+    "host.description": {"type": "text", "max": 600, "label": "Deskripsi acara"},
+
+    "parents.groom.father": {"type": "string", "max": 100, "label": "Nama ayah mempelai pria"},
+    "parents.groom.mother": {"type": "string", "max": 100, "label": "Nama ibu mempelai pria"},
+    "parents.groom.child_order": {"type": "string", "max": 40, "label": "Putra ke-"},
+    "parents.bride.father": {"type": "string", "max": 100, "label": "Nama ayah mempelai wanita"},
+    "parents.bride.mother": {"type": "string", "max": 100, "label": "Nama ibu mempelai wanita"},
+    "parents.bride.child_order": {"type": "string", "max": 40, "label": "Putri ke-"},
+
+    "quote.text": {"type": "text", "max": 600, "label": "Kutipan"},
+    "quote.source": {"type": "string", "max": 80, "label": "Sumber kutipan"},
+
+    "cover.media": {"type": "media", "collection": "cover", "label": "Foto sampul"},
+
+    "events": {"type": "list", "min": 1, "max": 5, "required": true, "label": "Acara"},
+    "events.*.type": {"type": "enum", "values": ["akad", "pemberkatan", "resepsi", "acara"], "label": "Jenis"},
+    "events.*.name": {"type": "string", "max": 60, "required": true, "label": "Nama acara"},
+    "events.*.date": {"type": "date", "required": true, "label": "Tanggal"},
+    "events.*.time_start": {"type": "time", "required": true, "label": "Jam mulai"},
+    "events.*.time_end": {"type": "time", "label": "Jam selesai"},
+    "events.*.timezone": {"type": "enum", "values": ["WIB", "WITA", "WIT"], "label": "Zona waktu"},
+    "events.*.venue": {"type": "string", "max": 120, "required": true, "label": "Nama tempat"},
+    "events.*.address": {"type": "text", "max": 300, "label": "Alamat"},
+    "events.*.map_url": {"type": "url", "max": 500, "label": "Link peta"},
+
+    "music.media": {"type": "media", "collection": "music", "label": "Lagu latar"},
+    "music.title": {"type": "string", "max": 100, "label": "Judul lagu"},
+
+    "envelope.intro": {"type": "text", "max": 400, "label": "Pengantar amplop"},
+    "envelope.accounts": {"type": "list", "max": 4, "label": "Rekening"},
+    "envelope.accounts.*.bank": {"type": "string", "max": 40, "required": true, "label": "Bank / e-wallet"},
+    "envelope.accounts.*.number": {"type": "string", "max": 40, "required": true, "label": "Nomor rekening"},
+    "envelope.accounts.*.holder": {"type": "string", "max": 80, "required": true, "label": "Atas nama"},
+    "envelope.qris": {"type": "media", "collection": "qris", "label": "Gambar QRIS"},
+    "envelope.address": {"type": "text", "max": 300, "label": "Alamat kirim kado"},
+
+    "closing.text": {"type": "text", "max": 600, "label": "Kalimat penutup"}
+  },
+  "sections": {
+    "quote": {"label": "Kutipan / ayat", "default": true},
+    "couple": {"label": "Profil mempelai / tuan rumah", "default": true},
+    "parents": {"label": "Nama orang tua", "default": true},
+    "countdown": {"label": "Hitung mundur", "default": true},
+    "events": {"label": "Detail acara", "default": true},
+    "gallery": {"label": "Galeri foto", "default": true},
+    "rsvp": {"label": "Konfirmasi kehadiran (RSVP)", "default": true},
+    "wishes": {"label": "Ucapan & doa", "default": true},
+    "envelope": {"label": "Amplop digital", "default": true},
+    "music": {"label": "Musik latar", "default": true}
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Keraton",
+  "category": "Tradisional",
+  "description": "Kemegahan adat Jawa: hijau zamrud, emas, ornamen gunungan dan motif kawung.",
+  "is_premium": true,
+  "sort": 2,
+  "schema": { "extends": "base" },
+  "sample_data": {
+    "type": "wedding",
+    "couple": {
+      "order": "bride_first",
+      "groom": { "name": "Raden Bagas Wicaksono", "nickname": "Bagas", "instagram": "bagaswicak" },
+      "bride": { "name": "Sekar Ayu Kinanti", "nickname": "Sekar", "instagram": "sekarayu" }
+    },
+    "parents": {
+      "groom": { "father": "KRT. Hadi Wicaksono", "mother": "Nyi Sulastri", "child_order": "Putra pertama" },
+      "bride": { "father": "Drs. Suryo Atmojo", "mother": "Ratna Kinanti", "child_order": "Putri bungsu" }
+    },
+    "quote": {
+      "text": "Witing tresna jalaran saka kulina — cinta tumbuh karena terbiasa bersama.",
+      "source": "Pepatah Jawa"
+    },
+    "events": [
+      { "type": "akad", "name": "Ijab Kabul", "date": "2027-03-20", "time_start": "09:00", "time_end": "10:30", "timezone": "WIB", "venue": "Pendopo Ageng Royal Ambarrukmo", "address": "Jl. Laksda Adisucipto No.81, Yogyakarta", "map_url": "https://maps.google.com/?q=Royal+Ambarrukmo" },
+      { "type": "resepsi", "name": "Panggih & Resepsi", "date": "2027-03-20", "time_start": "18:30", "time_end": "21:00", "timezone": "WIB", "venue": "Bale Raos", "address": "Jl. Magangan Kulon No.1, Kraton, Yogyakarta", "map_url": "https://maps.google.com/?q=Bale+Raos+Yogyakarta" }
+    ],
+    "envelope": {
+      "accounts": [ { "bank": "BRI", "number": "0021-01-000123-50-1", "holder": "Sekar Ayu Kinanti" } ]
+    },
+    "sections": { "quote": true, "couple": true, "parents": true, "countdown": true, "events": true, "gallery": true, "rsvp": true, "wishes": true, "envelope": true, "music": true }
+  }
+}

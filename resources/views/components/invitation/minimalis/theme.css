@@ -1,0 +1,30 @@
+.t-minimalis {
+    --bg-outer: #e9e7e3;
+    --bg: #fbfaf8;
+    --bg-alt: #f1efeb;
+    --ink: #1d1d1b;
+    --muted: #595854;
+    --accent: #1d1d1b;
+    --accent-ink: #fbfaf8;
+    --card: #ffffff;
+    --radius: 4px;
+    --line: rgba(0, 0, 0, .12);
+    --font-script: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --cover-bg: #fbfaf8;
+}
+.t-minimalis .inv-btn { border-radius: 2px; letter-spacing: .14em; text-transform: uppercase; font-size: .76rem; }
+.t-minimalis .inv-names { font-style: italic; font-size: clamp(2.6rem, 12vw, 3.4rem); letter-spacing: -.01em; }
+.t-minimalis .inv-script { font-style: italic; }
+.t-minimalis .inv-heading { font-size: 1.1rem; letter-spacing: .35em; text-transform: uppercase; font-family: var(--font-body); font-weight: 600; }
+.t-minimalis .mn-frame { position: absolute; inset: 18px; border: 1px solid var(--line); pointer-events: none; }
+.t-minimalis .inv-cover--photo .mn-frame { border-color: rgba(255, 255, 255, .5); }
+.t-minimalis .mn-line { position: absolute; left: 50%; width: 1px; height: 60px; background: currentColor; opacity: .4; transform-origin: top; }
+.t-minimalis .mn-line--t { top: 40px; }
+.t-minimalis .mn-line--b { bottom: 40px; }
+.t-minimalis .inv-card { box-shadow: none; }
+.t-minimalis .inv-person__photo { border-radius: 2px; filter: grayscale(1); }
+.t-minimalis .inv-gallery img { filter: grayscale(.85); }
+.t-minimalis .inv-gallery a:hover img { filter: none; }
+.t-minimalis .inv-countdown div { border-radius: 2px; }
+.t-minimalis .inv-countdown b { color: var(--ink); }
+.t-minimalis .inv-event__type { font-family: var(--font-display); font-style: italic; color: var(--ink); }

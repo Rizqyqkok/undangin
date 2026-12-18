@@ -1,0 +1,23 @@
+.t-sakura {
+    --bg-outer: #f3e3df;
+    --bg: #fffaf8;
+    --bg-alt: #fcefea;
+    --ink: #4a3434;
+    --muted: #6c5550;
+    --accent: #a44958;
+    --accent-ink: #fff;
+    --card: #ffffff;
+    --heading: #6d3f47;
+    --cover-bg: radial-gradient(120% 80% at 50% 0%, #fff 0%, #fbe9e4 55%, #f6d9d3 100%);
+}
+@keyframes sk-float { 50% { transform: translateY(10px) rotate(6deg); } }
+.t-sakura .inv-cover { overflow: hidden; }
+.t-sakura .sk-corner { position: absolute; width: 150px; color: #eab3bb; opacity: .9; pointer-events: none; animation: sk-float 5s ease-in-out infinite; }
+.t-sakura .sk-corner--tl { top: -30px; left: -34px; transform: rotate(-12deg); }
+.t-sakura .sk-corner--br { bottom: -34px; right: -30px; width: 190px; transform: rotate(18deg); color: #e49aa6; }
+.t-sakura .sk-ring { position: absolute; width: 300px; height: 300px; border-radius: 50%; border: 1px solid rgba(192, 114, 127, .35); top: 50%; left: 50%; margin: -170px 0 0 -150px; z-index: -1; }
+.t-sakura .inv-cover--photo .sk-ring { border-color: rgba(255, 255, 255, .45); }
+.t-sakura .inv-names { color: var(--heading); }
+.t-sakura .inv-cover--photo .inv-names { color: #fff; }
+.t-sakura .sk-floral { background-image: radial-gradient(circle at 0 0, rgba(234, 179, 187, .35) 0 90px, transparent 91px), radial-gradient(circle at 100% 100%, rgba(234, 179, 187, .3) 0 110px, transparent 111px); }
+.t-sakura .inv-event { border-top: 4px solid var(--accent); }

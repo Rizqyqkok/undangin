@@ -1,0 +1,21 @@
+{
+  "name": "Minimalis",
+  "category": "Minimalis",
+  "description": "Tipografi editorial hitam-putih yang bersih. Cocok untuk pernikahan maupun acara lain.",
+  "is_premium": false,
+  "sort": 3,
+  "schema": { "extends": "base" },
+  "sample_data": {
+    "type": "event",
+    "host": {
+      "title": "Syukuran 1 Tahun Arka",
+      "name": "Keluarga Bapak Fajar & Ibu Nadia",
+      "description": "Dengan penuh syukur, kami mengundang Anda untuk merayakan ulang tahun pertama putra kami, Arka Mahendra."
+    },
+    "quote": { "text": "Setiap anak membawa cahayanya sendiri ke dunia.", "source": "" },
+    "events": [
+      { "type": "acara", "name": "Syukuran & Makan Siang", "date": "2027-04-10", "time_start": "11:00", "time_end": "14:00", "timezone": "WIB", "venue": "Rumah Kebun Kemang", "address": "Jl. Kemang Raya No. 8, Jakarta Selatan", "map_url": "https://maps.google.com/?q=Kemang+Jakarta" }
+    ],
+    "sections": { "quote": true, "couple": true, "parents": false, "countdown": true, "events": true, "gallery": true, "rsvp": true, "wishes": true, "envelope": false, "music": true }
+  }
+}
