@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <radialGradient id="sm-bg" cx="50%" cy="34%" r="80%">
+      <stop offset="0%" stop-color="#5f1522"/>
+      <stop offset="58%" stop-color="#3b0b13"/>
+      <stop offset="100%" stop-color="#200509"/>
+    </radialGradient>
+    <pattern id="sm-pat" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M14 2 L26 14 L14 26 L2 14 Z" fill="none" stroke="#e5be67" stroke-opacity=".1" stroke-width=".8"/>
+    </pattern>
+  </defs>
+  <rect width="300" height="400" fill="url(#sm-bg)"/>
+  <rect width="300" height="400" fill="url(#sm-pat)"/>
+  <!-- Double Songket Border -->
+  <rect x="14" y="14" width="272" height="372" fill="none" stroke="#e5be67" stroke-width="1.4" opacity=".8"/>
+  <rect x="21" y="21" width="258" height="358" fill="none" stroke="#e5be67" stroke-width=".7" opacity=".45"/>
+  <!-- Pucuk Rebung Top & Bottom Strip -->
+  <g fill="none" stroke="#e5be67" stroke-opacity=".55" stroke-width=".9">
+    <path d="M26 36 l10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10"/>
+    <path d="M26 372 l10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10"/>
+  </g>
+  <!-- Gonjong Crest -->
+  <g transform="translate(86 58)" fill="none" stroke="#e5be67" stroke-width="1.3">
+    <path d="M4 34 C26 34 46 22 64 4 C82 22 102 34 124 34"/>
+    <path d="M22 39 C40 38 52 27 64 15 C76 27 88 38 106 39" opacity=".75"/>
+    <path d="M64 19 L72 30 L64 41 L56 30 Z" fill="#e5be67" fill-opacity=".28"/>
+    <circle cx="64" cy="30" r="2" fill="#fae4a7"/>
+  </g>
+  <!-- Typography -->
+  <text x="150" y="124" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" letter-spacing="3.2" fill="#fae4a7">BARALEK GADANG</text>
+  <text x="150" y="180" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="33" fill="#fae4a7">Intan</text>
+  <text x="150" y="204" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#e5be67">&amp;</text>
+  <text x="150" y="238" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="33" fill="#fae4a7">Farhan</text>
+  <text x="150" y="270" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" letter-spacing="1.8" fill="#d9be9d">Sabtu, 06 November 2027</text>
+  <rect x="82" y="308" width="136" height="32" rx="16" fill="#e5be67"/>
+  <text x="150" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" fill="#27070b">Buka Undangan</text>
+</svg>

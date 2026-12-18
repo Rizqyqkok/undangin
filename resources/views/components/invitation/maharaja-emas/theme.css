@@ -1,0 +1,276 @@
+.t-maharaja-emas {
+    --bg-outer: #050403;
+    --bg: #0e0b09;
+    --bg-alt: #16110d;
+    --ink: #f5ebd6;
+    --muted: #b8a482;
+    --accent: #d9b04c;
+    --accent-hi: #f8e3a1;
+    --accent-lo: #8d671d;
+    --accent-ink: #171106;
+    --card: #1a140f;
+    --line: rgba(217, 176, 76, .28);
+    --heading: #f5dca0;
+    --radius: 16px;
+    --font-display: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+    --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-script: "Great Vibes", "Segoe Script", cursive;
+    --cover-bg: radial-gradient(85% 65% at 50% 34%, #2a2013 0%, #140f0a 56%, #080604 100%);
+    --cover-ink: #f8eed9;
+    --cover-overlay: linear-gradient(180deg, rgba(8, 6, 4, .48) 0%, rgba(10, 8, 5, .72) 60%, rgba(8, 6, 4, .92) 100%);
+    color-scheme: dark;
+}
+
+.t-maharaja-emas .inv-app {
+    box-shadow: 0 0 80px rgba(217, 176, 76, .14), 0 0 0 1px rgba(217, 176, 76, .18);
+}
+
+/* Cover */
+.t-maharaja-emas .inv-cover {
+    overflow: hidden;
+    padding: 4.5rem 2.25rem 3.25rem;
+}
+.t-maharaja-emas .inv-cover > *:not(.inv-cover__photo):not(.me-arch):not(.me-glow):not(.me-sparkles) {
+    position: relative;
+    z-index: 2;
+}
+.t-maharaja-emas .me-glow {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    top: 34%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(217, 176, 76, .24) 0%, rgba(217, 176, 76, .06) 45%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+}
+.t-maharaja-emas .me-arch {
+    position: absolute;
+    inset: 14px;
+    pointer-events: none;
+    z-index: 1;
+}
+.t-maharaja-emas .me-arch svg { width: 100%; height: 100%; display: block; }
+.t-maharaja-emas .me-crest { display: block; width: 148px; margin: 0 auto .65rem; }
+.t-maharaja-emas .me-crest-svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 12px rgba(217, 176, 76, .28)); }
+
+.t-maharaja-emas .me-sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.t-maharaja-emas .me-dot {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff8d9 0%, #d9b04c 60%, transparent 100%);
+    box-shadow: 0 0 10px 2px rgba(248, 227, 161, .55);
+    opacity: .6;
+}
+.t-maharaja-emas .me-dot--1 { top: 18%; left: 18%; width: 5px; height: 5px; }
+.t-maharaja-emas .me-dot--2 { top: 26%; right: 16%; width: 3px; height: 3px; }
+.t-maharaja-emas .me-dot--3 { top: 48%; left: 11%; width: 4px; height: 4px; }
+.t-maharaja-emas .me-dot--4 { top: 62%; right: 12%; width: 5px; height: 5px; }
+.t-maharaja-emas .me-dot--5 { bottom: 20%; left: 22%; width: 3px; height: 3px; }
+.t-maharaja-emas .me-dot--6 { bottom: 14%; right: 24%; width: 4px; height: 4px; }
+
+.t-maharaja-emas .inv-eyebrow {
+    color: var(--accent-hi);
+    font-size: .68rem;
+    letter-spacing: .34em;
+    padding: .35rem .95rem;
+    border-top: 1px solid rgba(217, 176, 76, .35);
+    border-bottom: 1px solid rgba(217, 176, 76, .35);
+    display: inline-block;
+}
+.t-maharaja-emas .inv-names {
+    background: linear-gradient(180deg, #fff5d0 0%, #e7c46a 48%, #b88b2d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: clamp(2.45rem, 11vw, 3.35rem);
+    padding: 0 .65rem;
+    margin: .9rem 0 .45rem;
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .55));
+}
+.t-maharaja-emas .inv-date {
+    color: var(--ink);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.12rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+.t-maharaja-emas .inv-to {
+    margin-top: 1.75rem;
+    padding: .9rem 1.4rem;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(217, 176, 76, .1), rgba(217, 176, 76, .03));
+    border: 1px solid rgba(217, 176, 76, .32);
+    backdrop-filter: blur(6px);
+    color: var(--muted);
+    font-size: .8rem;
+    letter-spacing: .04em;
+}
+.t-maharaja-emas .inv-to strong {
+    color: var(--accent-hi);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.42rem;
+    letter-spacing: .03em;
+}
+
+/* Shimmering 24K Gold Buttons */
+@keyframes me-shimmer {
+    0% { background-position: -180% 0; }
+    100% { background-position: 180% 0; }
+}
+.t-maharaja-emas .inv-btn {
+    background: linear-gradient(115deg, #a67c25 0%, #e6c164 32%, #fff2be 50%, #d4a63e 68%, #9b711e 100%);
+    background-size: 240% 100%;
+    animation: me-shimmer 5.5s linear infinite;
+    color: #181004;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: .78rem;
+    padding: .82rem 1.7rem;
+    box-shadow: 0 10px 28px -10px rgba(217, 176, 76, .65), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+.t-maharaja-emas .inv-btn--ghost {
+    background: transparent;
+    animation: none;
+    color: var(--accent-hi);
+    box-shadow: inset 0 0 0 1px rgba(217, 176, 76, .55);
+}
+.t-maharaja-emas .inv-btn--sm { padding: .48rem 1.05rem; font-size: .74rem; }
+
+/* Subtle Damask Background Texture */
+.t-maharaja-emas .me-damask {
+    background-color: var(--bg-alt);
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(217, 176, 76, .09), transparent 62%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z' fill='none' stroke='%23d9b04c' stroke-opacity='.07' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='6' fill='none' stroke='%23d9b04c' stroke-opacity='.06' stroke-width='1'/%3E%3C/svg%3E");
+}
+.t-maharaja-emas .me-divider {
+    background: var(--bg);
+    padding: .35rem 1.5rem;
+    display: flex;
+    justify-content: center;
+}
+.t-maharaja-emas .me-divider svg { width: 260px; height: 28px; display: block; }
+
+/* Sections & Headings */
+.t-maharaja-emas .inv-heading {
+    font-size: 1.48rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #fff3c4 0%, #d4a948 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.t-maharaja-emas .inv-script {
+    background: linear-gradient(180deg, #fff5d0 0%, #d9b04c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 2.9rem;
+}
+.t-maharaja-emas .inv-quote p {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.24rem;
+    line-height: 1.65;
+    color: var(--ink);
+}
+.t-maharaja-emas .inv-quote cite { color: var(--accent-hi); letter-spacing: .16em; text-transform: uppercase; font-size: .75rem; }
+
+/* Couple portraits: Royal cathedral arch with double gold halo */
+.t-maharaja-emas .inv-person__photo {
+    width: 178px;
+    height: 224px;
+    border-radius: 100px 100px 14px 14px;
+    border: 2px solid var(--accent);
+    padding: 5px;
+    background: linear-gradient(145deg, #2b2013, #110d09);
+    box-shadow: 0 0 0 1px rgba(248, 227, 161, .25), 0 18px 40px -16px rgba(0, 0, 0, .85), 0 0 32px -12px rgba(217, 176, 76, .35);
+}
+.t-maharaja-emas .inv-person__photo img { border-radius: 94px 94px 10px 10px; }
+.t-maharaja-emas .inv-person__photo--empty { color: var(--accent-hi); }
+.t-maharaja-emas .inv-person__name {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.72rem;
+    color: var(--accent-hi);
+}
+.t-maharaja-emas .inv-amp {
+    color: var(--accent-hi);
+    font-size: 3.4rem;
+    text-shadow: 0 0 24px rgba(217, 176, 76, .35);
+}
+
+/* Cards: Matte Obsidian with Gold Hairline & Corner Brackets */
+.t-maharaja-emas .inv-card {
+    position: relative;
+    background: linear-gradient(180deg, #1f1812 0%, #140f0b 100%);
+    border: 1px solid rgba(217, 176, 76, .32);
+    box-shadow: 0 24px 44px -26px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(248, 227, 161, .16);
+}
+.t-maharaja-emas .inv-event::before,
+.t-maharaja-emas .inv-event::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: var(--accent-hi);
+    border-style: solid;
+    opacity: .65;
+    pointer-events: none;
+}
+.t-maharaja-emas .inv-event::before { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
+.t-maharaja-emas .inv-event::after { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
+.t-maharaja-emas .inv-event__type { color: var(--accent-hi); font-size: 2.4rem; }
+.t-maharaja-emas .inv-event__date { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.32rem; color: var(--ink); }
+
+/* Countdown */
+.t-maharaja-emas .inv-countdown div {
+    background: linear-gradient(180deg, #211911, #130e0a);
+    border: 1px solid rgba(217, 176, 76, .35);
+    box-shadow: inset 0 1px 0 rgba(248, 227, 161, .14);
+}
+.t-maharaja-emas .inv-countdown b {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 2.05rem;
+    color: var(--accent-hi);
+}
+
+/* Gallery */
+.t-maharaja-emas .inv-gallery a {
+    border: 1px solid rgba(217, 176, 76, .28);
+    box-shadow: 0 12px 24px -16px #000;
+}
+
+/* Digital Envelope — Luxury Metal Card Look */
+.t-maharaja-emas .inv-account {
+    background: linear-gradient(135deg, #271e13 0%, #17120c 52%, #2c2114 100%);
+    border: 1px solid rgba(217, 176, 76, .45);
+}
+.t-maharaja-emas .inv-account b { color: var(--accent-hi); }
+
+/* Forms & Wishes */
+.t-maharaja-emas .inv-input {
+    background: #0d0a08;
+    border-color: rgba(217, 176, 76, .3);
+    color: var(--ink);
+}
+.t-maharaja-emas select.inv-input option { background: #140f0b; color: var(--ink); }
+.t-maharaja-emas .inv-radios label { background: #0f0b09; border-color: rgba(217, 176, 76, .28); }
+.t-maharaja-emas .inv-wish { background: #110d0a; border-color: rgba(217, 176, 76, .22); }
+.t-maharaja-emas .inv-wish b { color: var(--accent-hi); }
+.t-maharaja-emas .inv-alert { background: rgba(217, 176, 76, .12); border-color: rgba(217, 176, 76, .4); color: var(--accent-hi); }
+.t-maharaja-emas .inv-alert--error { background: #3b1316; color: #ffd4d8; border-color: #7a262c; }
+.t-maharaja-emas .inv-music {
+    background: linear-gradient(135deg, #f3d685, #b48628);
+    color: #171005;
+    box-shadow: 0 0 0 2px rgba(248, 227, 161, .45), 0 10px 24px -8px #000;
+}
+.t-maharaja-emas .inv-footer {
+    background: #080604;
+    border-top: 1px solid rgba(217, 176, 76, .2);
+}

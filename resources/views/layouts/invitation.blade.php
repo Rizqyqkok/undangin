@@ -8,6 +8,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <title>{{ $ctx['og']['title'] }}</title>
     <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="description" content="{{ $ctx['og']['description'] }}">
@@ -33,6 +34,11 @@
     <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
     @if (! empty($ctx['preload_image']))
         <link rel="preload" as="image" href="{{ $ctx['preload_image'] }}" fetchpriority="high">
+    @endif
+    @if (! empty($ctx['fonts_url']))
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="{{ $ctx['fonts_url'] }}">
     @endif
     @vite(['resources/css/invitation.css', 'resources/js/invitation.js'])
     <style>{!! $ctx['theme_css'] !!}</style>

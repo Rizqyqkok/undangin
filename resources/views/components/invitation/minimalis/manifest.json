@@ -1,9 +1,10 @@
 {
   "name": "Minimalis",
   "category": "Minimalis",
-  "description": "Tipografi editorial hitam-putih yang bersih. Cocok untuk pernikahan maupun acara lain.",
+  "description": "Tipografi editorial ala galeri Kinfolk yang tenang dan bersih. Serasi untuk pernikahan maupun acara keluarga.",
   "is_premium": false,
   "sort": 3,
+  "fonts": "Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600",
   "schema": { "extends": "base" },
   "sample_data": {
     "type": "event",

@@ -1,0 +1,141 @@
+.t-senja-terracotta {
+    --bg-outer: #e5d1c2;
+    --bg: #fbf5ee;
+    --bg-alt: #f4e6d8;
+    --ink: #3c241b;
+    --muted: #7c5b4d;
+    --accent: #b8563a;
+    --accent-warm: #d98c66;
+    --accent-ink: #fffaf5;
+    --card: #fffdf9;
+    --line: rgba(184, 86, 58, .18);
+    --heading: #5a2b1d;
+    --radius: 22px;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "DM Sans", system-ui, sans-serif;
+    --font-script: "Sacramento", "Great Vibes", cursive;
+    --cover-bg: linear-gradient(175deg, #fffaf4 0%, #f7e6d5 54%, #eccab1 100%);
+    --cover-ink: #3c241b;
+    --cover-overlay: linear-gradient(180deg, rgba(44, 21, 13, .4), rgba(44, 21, 13, .72));
+}
+
+.t-senja-terracotta .st-clay {
+    background-image:
+        radial-gradient(circle at 100% 0%, rgba(217, 140, 102, .2), transparent 46%),
+        radial-gradient(circle at 0% 100%, rgba(184, 86, 58, .1), transparent 48%);
+}
+
+/* Cover */
+.t-senja-terracotta .inv-cover {
+    overflow: hidden;
+    padding: 4.5rem 2rem 3rem;
+}
+.t-senja-terracotta .inv-cover > *:not(.inv-cover__photo):not(.st-sun):not(.st-arch-shape):not(.st-pampas) {
+    position: relative;
+    z-index: 2;
+}
+.t-senja-terracotta .st-sun {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(224, 135, 96, .52) 0%, rgba(224, 135, 96, .16) 55%, transparent 74%);
+    pointer-events: none;
+    z-index: 0;
+}
+.t-senja-terracotta .inv-cover--photo .st-sun { opacity: .25; }
+.t-senja-terracotta .st-arch-shape {
+    position: absolute;
+    inset: 22px 22px 24px;
+    border-radius: 220px 220px 24px 24px;
+    border: 1.5px solid rgba(184, 86, 58, .35);
+    pointer-events: none;
+    z-index: 1;
+}
+.t-senja-terracotta .inv-cover--photo .st-arch-shape { border-color: rgba(255, 240, 224, .5); }
+.t-senja-terracotta .st-pampas {
+    position: absolute;
+    width: 150px;
+    color: #c27858;
+    opacity: .8;
+    pointer-events: none;
+    z-index: 1;
+}
+.t-senja-terracotta .st-pampas svg { width: 100%; height: auto; display: block; }
+.t-senja-terracotta .st-pampas--l { bottom: -26px; left: -28px; transform: rotate(12deg); }
+.t-senja-terracotta .st-pampas--r { bottom: -26px; right: -28px; transform: scaleX(-1) rotate(12deg); }
+.t-senja-terracotta .inv-cover--photo .st-pampas { color: rgba(255, 232, 214, .45); }
+
+.t-senja-terracotta .inv-eyebrow {
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: .24em;
+    font-size: .7rem;
+}
+.t-senja-terracotta .inv-cover--photo .inv-eyebrow { color: #ffd9c4; }
+.t-senja-terracotta .inv-names {
+    font-size: clamp(3.2rem, 14vw, 4.3rem);
+    color: var(--heading);
+    margin: .55rem 0 .25rem;
+}
+.t-senja-terracotta .inv-cover--photo .inv-names { color: #fff; }
+.t-senja-terracotta .inv-date { color: var(--muted); font-size: 1.08rem; }
+.t-senja-terracotta .inv-cover--photo .inv-date { color: rgba(255, 255, 255, .92); }
+.t-senja-terracotta .inv-to {
+    margin-top: 1.65rem;
+    padding: .9rem 1.4rem;
+    background: rgba(255, 253, 249, .78);
+    border: 1px solid rgba(184, 86, 58, .22);
+    border-radius: 18px;
+}
+.t-senja-terracotta .inv-cover--photo .inv-to {
+    background: rgba(45, 22, 14, .52);
+    border-color: rgba(255, 220, 198, .35);
+}
+.t-senja-terracotta .inv-btn {
+    background: linear-gradient(135deg, #c25b3d 0%, #9f4329 100%);
+    box-shadow: 0 12px 24px -12px rgba(159, 67, 41, .65);
+}
+.t-senja-terracotta .inv-btn--ghost {
+    background: transparent;
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.t-senja-terracotta .st-divider {
+    background: var(--bg);
+    padding: .25rem 1.5rem;
+    display: flex;
+    justify-content: center;
+}
+.t-senja-terracotta .st-divider svg { width: 220px; height: 34px; display: block; }
+
+/* Sections */
+.t-senja-terracotta .inv-heading { font-size: 1.9rem; font-weight: 600; color: var(--heading); }
+.t-senja-terracotta .inv-script { font-size: 3.3rem; color: var(--accent); }
+.t-senja-terracotta .inv-person__photo {
+    border-radius: 110px 110px 18px 18px;
+    border: 4px solid #fffdf9;
+    box-shadow: 0 0 0 1.5px rgba(184, 86, 58, .32), 0 18px 34px -20px rgba(90, 43, 29, .45);
+}
+.t-senja-terracotta .inv-card {
+    border: 1px solid rgba(184, 86, 58, .18);
+    box-shadow: 0 18px 36px -24px rgba(112, 49, 29, .28);
+}
+.t-senja-terracotta .inv-event {
+    border-radius: 26px;
+    border-bottom: 4px solid var(--accent-warm);
+}
+.t-senja-terracotta .inv-event__type { font-size: 2.9rem; color: var(--accent); }
+.t-senja-terracotta .inv-countdown div {
+    background: linear-gradient(180deg, #fffdf9, #f8ecdf);
+    border: 1px solid rgba(184, 86, 58, .22);
+    border-radius: 18px;
+}
+.t-senja-terracotta .inv-countdown b { color: var(--accent); }
+.t-senja-terracotta .inv-input { background: #fdf8f2; border-color: rgba(184, 86, 58, .25); }
+.t-senja-terracotta .inv-wish { background: #fdf8f2; border-color: rgba(184, 86, 58, .18); }
+.t-senja-terracotta .inv-footer { background: #efdccb; }

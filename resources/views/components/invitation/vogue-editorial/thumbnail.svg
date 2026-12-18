@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <rect width="300" height="400" fill="#ffffff"/>
+  <rect x="12" y="12" width="276" height="376" fill="none" stroke="#111111" stroke-opacity=".22" stroke-width="1"/>
+  <!-- Magazine Masthead Strip -->
+  <text x="24" y="34" font-family="Arial, sans-serif" font-size="6.8" letter-spacing="2" fill="#5e5d59">VOL. I</text>
+  <text x="150" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.8" letter-spacing="2" fill="#5e5d59">EDITION 2027</text>
+  <text x="276" y="34" text-anchor="end" font-family="Arial, sans-serif" font-size="6.8" letter-spacing="2" fill="#5e5d59">JAKARTA</text>
+  <line x1="22" y1="42" x2="278" y2="42" stroke="#111111" stroke-opacity=".18" stroke-width=".8"/>
+  <!-- Burgundy Accent Rule -->
+  <rect x="132" y="64" width="36" height="2" fill="#8c1d2b"/>
+  <!-- High-Fashion Didone Typography -->
+  <text x="150" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" font-weight="600" letter-spacing="3.5" fill="#8c1d2b">THE WEDDING ISSUE</text>
+  <text x="150" y="168" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="38" fill="#111111">Adrian</text>
+  <text x="150" y="198" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#8c1d2b">&amp;</text>
+  <text x="150" y="236" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="38" fill="#111111">Michelle</text>
+  <line x1="48" y1="262" x2="252" y2="262" stroke="#111111" stroke-opacity=".18" stroke-width=".8"/>
+  <text x="150" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" letter-spacing="2.8" fill="#5e5d59">18 SEPTEMBER 2027</text>
+  <line x1="48" y1="292" x2="252" y2="292" stroke="#111111" stroke-opacity=".18" stroke-width=".8"/>
+  <!-- Sharp Editorial CTA -->
+  <rect x="76" y="320" width="148" height="32" fill="#111111"/>
+  <text x="150" y="340" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.2" font-weight="600" letter-spacing="2.4" fill="#ffffff">BUKA UNDANGAN</text>
+  <rect x="132" y="368" width="36" height="2" fill="#8c1d2b"/>
+</svg>

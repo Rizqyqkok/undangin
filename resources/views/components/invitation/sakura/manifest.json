@@ -1,9 +1,10 @@
 {
   "name": "Sakura Bloom",
   "category": "Elegan",
-  "description": "Nuansa blush pink dengan ornamen bunga sakura yang lembut dan romantis.",
+  "description": "Nuansa porselen blush & rose-gold dengan ranting bunga sakura lembut yang romantis dan anggun.",
   "is_premium": false,
   "sort": 1,
+  "fonts": "Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600",
   "schema": { "extends": "base" },
   "sample_data": {
     "type": "wedding",

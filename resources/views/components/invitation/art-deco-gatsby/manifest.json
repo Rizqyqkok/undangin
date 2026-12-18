@@ -1,0 +1,37 @@
+{
+  "name": "Art Deco Gatsby",
+  "category": "Modern",
+  "description": "Glamor era Roaring 20s dengan hijau teal merak gelap, garis geometris kuningan emas, dan ornamen sunburst Art Deco yang ikonik.",
+  "is_premium": false,
+  "sort": 15,
+  "fonts": "Poiret+One&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@400;500;600",
+  "schema": { "extends": "base" },
+  "sample_data": {
+    "type": "wedding",
+    "couple": {
+      "order": "groom_first",
+      "groom": { "name": "Jonathan Setiawan, M.B.A.", "nickname": "Jonathan", "instagram": "jonathan.setiawan" },
+      "bride": { "name": "Evelyn Gunawan, S.Ars.", "nickname": "Evelyn", "instagram": "evelyn.gunawan" }
+    },
+    "parents": {
+      "groom": { "father": "Dharma Setiawan", "mother": "Melissa Wijaya", "child_order": "Putra pertama" },
+      "bride": { "father": "Chandra Gunawan", "mother": "Sylvia Halim", "child_order": "Putri pertama" }
+    },
+    "quote": {
+      "text": "Together is a timeless celebration — where jazz, champagne, and devotion meet forever.",
+      "source": "Jonathan & Evelyn"
+    },
+    "events": [
+      { "type": "pemberkatan", "name": "Matrimony", "date": "2027-11-20", "time_start": "16:00", "time_end": "17:30", "timezone": "WIB", "venue": "The Dharmawangsa Chapel", "address": "Jl. Brawijaya Raya No. 26, Kebayoran Baru, Jakarta Selatan", "map_url": "https://maps.google.com/?q=The+Dharmawangsa+Jakarta" },
+      { "type": "resepsi", "name": "Gatsby Gala Dinner", "date": "2027-11-20", "time_start": "19:00", "time_end": "22:30", "timezone": "WIB", "venue": "Nusantara Ballroom, The Dharmawangsa", "address": "Jl. Brawijaya Raya No. 26, Kebayoran Baru, Jakarta Selatan", "map_url": "https://maps.google.com/?q=The+Dharmawangsa+Jakarta" }
+    ],
+    "envelope": {
+      "accounts": [
+        { "bank": "BCA", "number": "0651234987", "holder": "Jonathan Setiawan" },
+        { "bank": "HSBC", "number": "00192837465", "holder": "Evelyn Gunawan" }
+      ],
+      "address": "Dharmawangsa Essence Residence, Kebayoran Baru, Jakarta Selatan"
+    },
+    "sections": { "quote": true, "couple": true, "parents": true, "countdown": true, "events": true, "gallery": true, "rsvp": true, "wishes": true, "envelope": true, "music": true }
+  }
+}

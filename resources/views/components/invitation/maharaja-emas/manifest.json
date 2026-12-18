@@ -1,0 +1,38 @@
+{
+  "name": "Maharaja Emas",
+  "category": "Elegan",
+  "description": "Kemewahan royal obsidian & foil emas 24K dengan bingkai katedral filigree, kilau partikel emas, dan tipografi mewah kelas atas.",
+  "is_premium": true,
+  "sort": 4,
+  "fonts": "Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600",
+  "schema": { "extends": "base" },
+  "sample_data": {
+    "type": "wedding",
+    "couple": {
+      "order": "groom_first",
+      "groom": { "name": "Arjuna Maheswara, M.B.A.", "nickname": "Arjuna", "instagram": "arjuna.maheswara" },
+      "bride": { "name": "Larasati Kusuma Wardhani, S.Ars.", "nickname": "Larasati", "instagram": "larasati.kw" }
+    },
+    "parents": {
+      "groom": { "father": "Ir. Hendrawan Maheswara", "mother": "Hj. Ratna Dewi", "child_order": "Putra pertama" },
+      "bride": { "father": "Dr. Kusuma Atmaja", "mother": "Dra. Sri Mulyani", "child_order": "Putri kedua" }
+    },
+    "quote": {
+      "text": "Dan segala sesuatu Kami ciptakan berpasang-pasangan agar kamu mengingat kebesaran Allah.",
+      "source": "QS. Adz-Dzariyat: 49"
+    },
+    "events": [
+      { "type": "akad", "name": "Akad Nikah", "date": "2027-05-08", "time_start": "09:00", "time_end": "11:00", "timezone": "WIB", "venue": "The Glass House, The Ritz-Carlton", "address": "Jl. DR. Ide Anak Agung Gde Agung, Mega Kuningan, Jakarta Selatan", "map_url": "https://maps.google.com/?q=The+Ritz-Carlton+Jakarta+Mega+Kuningan" },
+      { "type": "resepsi", "name": "Grand Reception", "date": "2027-05-08", "time_start": "19:00", "time_end": "22:00", "timezone": "WIB", "venue": "Grand Ballroom, The Ritz-Carlton", "address": "Jl. DR. Ide Anak Agung Gde Agung, Mega Kuningan, Jakarta Selatan", "map_url": "https://maps.google.com/?q=The+Ritz-Carlton+Jakarta+Mega+Kuningan" }
+    ],
+    "envelope": {
+      "intro": "Kehadiran dan doa restu Bapak/Ibu/Saudara/i adalah anugerah terindah bagi kami. Apabila berkenan memberikan tanda kasih, dapat melalui:",
+      "accounts": [
+        { "bank": "BCA Prioritas", "number": "8801234567", "holder": "Arjuna Maheswara" },
+        { "bank": "Mandiri", "number": "1240098765432", "holder": "Larasati Kusuma Wardhani" }
+      ],
+      "address": "The Pakubuwono Residence, Tower Eaglewood, Kebayoran Baru, Jakarta Selatan"
+    },
+    "sections": { "quote": true, "couple": true, "parents": true, "countdown": true, "events": true, "gallery": true, "rsvp": true, "wishes": true, "envelope": true, "music": true }
+  }
+}

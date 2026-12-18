@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <radialGradient id="ad-bg" cx="50%" cy="34%" r="82%">
+      <stop offset="0%" stop-color="#19424d"/>
+      <stop offset="58%" stop-color="#0c2228"/>
+      <stop offset="100%" stop-color="#051115"/>
+    </radialGradient>
+    <pattern id="ad-pat" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32 A16 16 0 0 1 32 32" fill="none" stroke="#ddb665" stroke-opacity=".1" stroke-width=".75"/>
+    </pattern>
+  </defs>
+  <rect width="300" height="400" fill="url(#ad-bg)"/>
+  <rect width="300" height="400" fill="url(#ad-pat)"/>
+  <!-- Art Deco Chamfered Stepped Frame -->
+  <path d="M34 14 H266 L286 34 V366 L266 386 H34 L14 366 V34 Z" fill="none" stroke="#ddb665" stroke-width="1.4" opacity=".82"/>
+  <path d="M40 21 H260 L279 40 V360 L260 379 H40 L21 360 V40 Z" fill="none" stroke="#ddb665" stroke-width=".7" opacity=".48"/>
+  <path d="M14 58 H32 V32 H58 M286 58 H268 V32 H242 M14 342 H32 V368 H58 M286 342 H268 V368 H242" fill="none" stroke="#f7e1a3" stroke-width="1.1" opacity=".78"/>
+  <!-- Sunburst Fan -->
+  <g transform="translate(82 48) scale(.62)" fill="none" stroke="#ddb665" stroke-width="1.4">
+    <path d="M110 86 L18 32 M110 86 L38 18 M110 86 L62 10 M110 86 L86 5 M110 86 L110 3 M110 86 L134 5 M110 86 L158 10 M110 86 L182 18 M110 86 L202 32"/>
+    <path d="M36 86 A74 74 0 0 1 184 86"/>
+    <path d="M56 86 A54 54 0 0 1 164 86" opacity=".7"/>
+    <path d="M78 86 A32 32 0 0 1 142 86" fill="#ddb665" fill-opacity=".22"/>
+    <line x1="20" y1="86" x2="200" y2="86"/>
+  </g>
+  <!-- Typography -->
+  <text x="150" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" letter-spacing="3.5" fill="#f7e1a3">A GRAND CELEBRATION</text>
+  <text x="150" y="180" text-anchor="middle" font-family="Georgia, serif" font-size="23" letter-spacing="4" fill="#f7e1a3">JONATHAN</text>
+  <text x="150" y="206" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#ddb665">&amp;</text>
+  <text x="150" y="236" text-anchor="middle" font-family="Georgia, serif" font-size="23" letter-spacing="4" fill="#f7e1a3">EVELYN</text>
+  <line x1="70" y1="256" x2="230" y2="256" stroke="#ddb665" stroke-opacity=".45" stroke-width=".8"/>
+  <text x="150" y="276" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.4" fill="#d9e4e7">20 NOVEMBER 2027</text>
+  <rect x="76" y="310" width="148" height="32" rx="2" fill="#ddb665"/>
+  <text x="150" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="2" fill="#08181d">BUKA UNDANGAN</text>
+</svg>

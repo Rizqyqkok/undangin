@@ -1,0 +1,37 @@
+{
+  "name": "Padma Ubud",
+  "category": "Tradisional",
+  "description": "Kesakralan adat Bali bernuansa batu paras hangat, ukiran mandala bunga teratai padma, dan sentuhan perunggu keemasan.",
+  "is_premium": false,
+  "sort": 12,
+  "fonts": "Marcellus&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;500;600",
+  "schema": { "extends": "base" },
+  "sample_data": {
+    "type": "wedding",
+    "couple": {
+      "order": "groom_first",
+      "groom": { "name": "I Putu Mahendra Putra, S.T.", "nickname": "Mahendra", "instagram": "putu.mahendra" },
+      "bride": { "name": "Ni Luh Sari Dewi, S.E.", "nickname": "Sari", "instagram": "niluhsari" }
+    },
+    "parents": {
+      "groom": { "father": "I Made Suardana", "mother": "Ni Wayan Sukerti", "child_order": "Putra pertama" },
+      "bride": { "father": "I Nyoman Darmawan", "mother": "Ni Ketut Ratnadi", "child_order": "Putri kedua" }
+    },
+    "quote": {
+      "text": "Ihaiva stam ma vi yaustam, visvam ayur vyasnutam — semoga kalian berbahagia bersama di sini dan tak terpisahkan sepanjang hayat.",
+      "source": "Rgveda X.85.42"
+    },
+    "events": [
+      { "type": "acara", "name": "Upacara Pawiwahan", "date": "2027-08-22", "time_start": "09:00", "time_end": "12:00", "timezone": "WITA", "venue": "Puri Agung Ubud", "address": "Jl. Raya Ubud No. 8, Ubud, Gianyar, Bali", "map_url": "https://maps.google.com/?q=Ubud+Palace+Bali" },
+      { "type": "resepsi", "name": "Resepsi & Ramah Tamah", "date": "2027-08-22", "time_start": "17:00", "time_end": "20:30", "timezone": "WITA", "venue": "Pendopo Maya Ubud", "address": "Jl. Gunung Sari, Peliatan, Ubud, Gianyar, Bali", "map_url": "https://maps.google.com/?q=Maya+Ubud+Resort" }
+    ],
+    "envelope": {
+      "accounts": [
+        { "bank": "BPD Bali", "number": "0100202198765", "holder": "I Putu Mahendra Putra" },
+        { "bank": "BCA", "number": "1460889922", "holder": "Ni Luh Sari Dewi" }
+      ],
+      "address": "Br. Tengah Kangin, Peliatan, Ubud, Gianyar, Bali 80571"
+    },
+    "sections": { "quote": true, "couple": true, "parents": true, "countdown": true, "events": true, "gallery": true, "rsvp": true, "wishes": true, "envelope": true, "music": true }
+  }
+}

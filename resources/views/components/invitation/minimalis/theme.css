@@ -1,30 +1,58 @@
 .t-minimalis {
-    --bg-outer: #e9e7e3;
-    --bg: #fbfaf8;
-    --bg-alt: #f1efeb;
-    --ink: #1d1d1b;
-    --muted: #595854;
-    --accent: #1d1d1b;
-    --accent-ink: #fbfaf8;
+    --bg-outer: #e6e3dd;
+    --bg: #faf8f5;
+    --bg-alt: #f2efe9;
+    --ink: #1b1a18;
+    --muted: #65625b;
+    --accent: #1b1a18;
+    --accent-ink: #faf8f5;
     --card: #ffffff;
     --radius: 4px;
-    --line: rgba(0, 0, 0, .12);
-    --font-script: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-    --cover-bg: #fbfaf8;
+    --line: rgba(27, 26, 24, .12);
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-script: "Cormorant Garamond", Georgia, serif;
+    --cover-bg: linear-gradient(180deg, #fcfbf9 0%, #f5f2ec 100%);
+    --cover-ink: #1b1a18;
+    --cover-overlay: linear-gradient(180deg, rgba(20, 19, 17, .4), rgba(20, 19, 17, .74));
 }
-.t-minimalis .inv-btn { border-radius: 2px; letter-spacing: .14em; text-transform: uppercase; font-size: .76rem; }
-.t-minimalis .inv-names { font-style: italic; font-size: clamp(2.6rem, 12vw, 3.4rem); letter-spacing: -.01em; }
-.t-minimalis .inv-script { font-style: italic; }
-.t-minimalis .inv-heading { font-size: 1.1rem; letter-spacing: .35em; text-transform: uppercase; font-family: var(--font-body); font-weight: 600; }
-.t-minimalis .mn-frame { position: absolute; inset: 18px; border: 1px solid var(--line); pointer-events: none; }
-.t-minimalis .inv-cover--photo .mn-frame { border-color: rgba(255, 255, 255, .5); }
-.t-minimalis .mn-line { position: absolute; left: 50%; width: 1px; height: 60px; background: currentColor; opacity: .4; transform-origin: top; }
-.t-minimalis .mn-line--t { top: 40px; }
-.t-minimalis .mn-line--b { bottom: 40px; }
-.t-minimalis .inv-card { box-shadow: none; }
-.t-minimalis .inv-person__photo { border-radius: 2px; filter: grayscale(1); }
-.t-minimalis .inv-gallery img { filter: grayscale(.85); }
+
+.t-minimalis .inv-cover { overflow: hidden; padding: 5rem 2.25rem 3.5rem; }
+.t-minimalis .inv-cover > *:not(.inv-cover__photo):not(.mn-frame):not(.mn-ticks):not(.mn-line) { position: relative; z-index: 2; }
+.t-minimalis .mn-frame { position: absolute; inset: 18px; border: 1px solid var(--line); pointer-events: none; z-index: 1; }
+.t-minimalis .inv-cover--photo .mn-frame { border-color: rgba(255, 255, 255, .45); }
+.t-minimalis .mn-ticks { position: absolute; inset: 0; color: var(--ink); pointer-events: none; z-index: 1; }
+.t-minimalis .inv-cover--photo .mn-ticks { color: #fff; }
+.t-minimalis .mn-ticks svg { width: 100%; height: 100%; display: block; }
+.t-minimalis .mn-line { position: absolute; left: 50%; width: 1px; height: 52px; background: currentColor; opacity: .32; transform-origin: top; z-index: 1; }
+.t-minimalis .mn-line--t { top: 36px; }
+.t-minimalis .mn-line--b { bottom: 36px; }
+
+.t-minimalis .inv-eyebrow { letter-spacing: .34em; font-size: .66rem; font-weight: 600; color: var(--muted); }
+.t-minimalis .inv-cover--photo .inv-eyebrow { color: rgba(255, 255, 255, .86); }
+.t-minimalis .inv-names { font-style: italic; font-size: clamp(2.6rem, 12vw, 3.5rem); letter-spacing: -.01em; margin: .8rem 0 .45rem; }
+.t-minimalis .inv-date { font-family: var(--font-body); font-size: .82rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.t-minimalis .inv-cover--photo .inv-date { color: rgba(255, 255, 255, .9); }
+.t-minimalis .inv-to { margin-top: 1.85rem; padding: .9rem 1.4rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.t-minimalis .inv-cover--photo .inv-to { border-color: rgba(255, 255, 255, .36); }
+
+.t-minimalis .inv-btn { border-radius: 2px; letter-spacing: .16em; text-transform: uppercase; font-size: .74rem; padding: .82rem 1.7rem; }
+.t-minimalis .inv-btn--sm { padding: .48rem 1rem; font-size: .7rem; }
+.t-minimalis .inv-script { font-style: italic; font-size: 2.55rem; }
+.t-minimalis .inv-heading { font-size: .9rem; letter-spacing: .34em; text-transform: uppercase; font-family: var(--font-body); font-weight: 600; }
+
+.t-minimalis .mn-divider { background: var(--bg); display: flex; align-items: center; gap: .75rem; padding: .35rem 1.75rem; }
+.t-minimalis .mn-divider span { flex: 1; height: 1px; background: var(--line); }
+.t-minimalis .mn-divider i { width: 5px; height: 5px; background: var(--ink); opacity: .4; transform: rotate(45deg); }
+
+.t-minimalis .inv-card { box-shadow: none; border-color: rgba(27, 26, 24, .14); padding: 1.75rem 1.35rem; }
+.t-minimalis .inv-person__photo { border-radius: 2px; border: 1px solid rgba(27, 26, 24, .18); padding: 6px; background: #fff; box-shadow: none; }
+.t-minimalis .inv-person__photo img { filter: grayscale(.85); transition: filter .5s ease; }
+.t-minimalis .inv-person__photo:hover img { filter: none; }
+.t-minimalis .inv-gallery a { border-radius: 2px; }
+.t-minimalis .inv-gallery img { filter: grayscale(.85); transition: filter .5s ease, transform .6s ease; }
 .t-minimalis .inv-gallery a:hover img { filter: none; }
 .t-minimalis .inv-countdown div { border-radius: 2px; }
 .t-minimalis .inv-countdown b { color: var(--ink); }
-.t-minimalis .inv-event__type { font-family: var(--font-display); font-style: italic; color: var(--ink); }
+.t-minimalis .inv-event__type { font-family: var(--font-display); font-style: italic; font-size: 2.15rem; color: var(--ink); }
+.t-minimalis .inv-input, .t-minimalis .inv-radios label, .t-minimalis .inv-wish { border-radius: 2px; }

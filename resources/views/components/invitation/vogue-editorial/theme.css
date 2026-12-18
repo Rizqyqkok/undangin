@@ -1,0 +1,213 @@
+.t-vogue-editorial {
+    --bg-outer: #e4e2dd;
+    --bg: #ffffff;
+    --bg-alt: #f5f4f0;
+    --ink: #111111;
+    --muted: #5e5d59;
+    --accent: #8c1d2b;
+    --accent-ink: #ffffff;
+    --card: #ffffff;
+    --line: rgba(17, 17, 17, .14);
+    --heading: #111111;
+    --radius: 0px;
+    --font-display: "Bodoni Moda", "Cormorant Garamond", Georgia, serif;
+    --font-body: "Jost", system-ui, sans-serif;
+    --font-script: "Bodoni Moda", Georgia, serif;
+    --cover-bg: #ffffff;
+    --cover-ink: #111111;
+    --cover-overlay: linear-gradient(180deg, rgba(10, 10, 10, .38) 0%, rgba(10, 10, 10, .74) 100%);
+}
+
+/* Cover */
+.t-vogue-editorial .inv-cover {
+    overflow: hidden;
+    padding: 5.5rem 2.25rem 3.5rem;
+}
+.t-vogue-editorial .inv-cover > *:not(.inv-cover__photo):not(.ve-grid-frame):not(.ve-bar) {
+    position: relative;
+    z-index: 2;
+}
+.t-vogue-editorial .ve-masthead {
+    position: absolute !important;
+    top: 22px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    justify-content: space-between;
+    font-size: .64rem;
+    font-weight: 500;
+    letter-spacing: .24em;
+    color: var(--muted);
+    padding-bottom: .55rem;
+    border-bottom: 1px solid var(--line);
+    z-index: 2;
+}
+.t-vogue-editorial .inv-cover--photo .ve-masthead {
+    color: rgba(255, 255, 255, .82);
+    border-bottom-color: rgba(255, 255, 255, .32);
+}
+.t-vogue-editorial .ve-grid-frame {
+    position: absolute;
+    inset: 14px;
+    border: 1px solid var(--line);
+    pointer-events: none;
+    z-index: 1;
+}
+.t-vogue-editorial .inv-cover--photo .ve-grid-frame { border-color: rgba(255, 255, 255, .36); }
+.t-vogue-editorial .ve-bar {
+    position: absolute;
+    left: 50%;
+    width: 44px;
+    height: 2px;
+    margin-left: -22px;
+    background: var(--accent);
+    pointer-events: none;
+    z-index: 2;
+}
+.t-vogue-editorial .ve-bar--top { top: 76px; }
+.t-vogue-editorial .ve-bar--bot { bottom: 32px; }
+
+.t-vogue-editorial .inv-eyebrow {
+    font-size: .68rem;
+    letter-spacing: .34em;
+    color: var(--accent);
+    font-weight: 600;
+}
+.t-vogue-editorial .inv-cover--photo .inv-eyebrow { color: #f6ccd2; }
+.t-vogue-editorial .inv-names {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2.85rem, 12.5vw, 3.85rem);
+    letter-spacing: -.02em;
+    line-height: 1.04;
+    margin: .9rem 0 .65rem;
+    color: var(--ink);
+}
+.t-vogue-editorial .inv-cover--photo .inv-names { color: #fff; }
+.t-vogue-editorial .inv-date {
+    font-family: var(--font-body);
+    font-size: .82rem;
+    font-weight: 500;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.t-vogue-editorial .inv-cover--photo .inv-date { color: rgba(255, 255, 255, .9); }
+.t-vogue-editorial .inv-to {
+    margin-top: 2rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-size: .76rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.t-vogue-editorial .inv-cover--photo .inv-to {
+    border-color: rgba(255, 255, 255, .36);
+    color: rgba(255, 255, 255, .82);
+}
+.t-vogue-editorial .inv-to strong {
+    text-transform: none;
+    letter-spacing: .01em;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    color: var(--ink);
+}
+.t-vogue-editorial .inv-cover--photo .inv-to strong { color: #fff; }
+
+/* Sharp Couture Buttons */
+.t-vogue-editorial .inv-btn {
+    border-radius: 0;
+    background: #111111;
+    color: #ffffff;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-size: .74rem;
+    font-weight: 500;
+    padding: .85rem 1.85rem;
+}
+.t-vogue-editorial .inv-btn:hover { background: var(--accent); }
+.t-vogue-editorial .inv-btn--ghost {
+    background: transparent;
+    color: #111111;
+    box-shadow: inset 0 0 0 1px #111111;
+}
+.t-vogue-editorial .inv-btn--ghost:hover { background: #111111; color: #fff; }
+.t-vogue-editorial .inv-btn--sm { padding: .48rem 1rem; font-size: .7rem; letter-spacing: .16em; }
+
+/* Editorial Hairline Rule */
+.t-vogue-editorial .ve-rule {
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .35rem 1.5rem;
+}
+.t-vogue-editorial .ve-rule span { flex: 1; height: 1px; background: var(--line); }
+.t-vogue-editorial .ve-rule b { color: var(--accent); font-size: .75rem; line-height: 1; }
+
+/* Sections */
+.t-vogue-editorial .inv-heading {
+    font-family: var(--font-body);
+    font-size: .92rem;
+    font-weight: 600;
+    letter-spacing: .34em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: .75rem;
+}
+.t-vogue-editorial .inv-script {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 2.55rem;
+    color: var(--ink);
+}
+.t-vogue-editorial .inv-quote p {
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    line-height: 1.55;
+}
+.t-vogue-editorial .inv-quote cite {
+    color: var(--accent);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-size: .72rem;
+}
+
+/* Sharp High-Fashion Portraits */
+.t-vogue-editorial .inv-person__photo {
+    border-radius: 0;
+    border: 1px solid #111;
+    padding: 6px;
+    background: #fff;
+    box-shadow: 10px 10px 0 rgba(17, 17, 17, .07);
+}
+.t-vogue-editorial .inv-person__photo img { filter: contrast(1.06) saturate(.88); }
+.t-vogue-editorial .inv-person__name { font-family: var(--font-display); font-size: 1.7rem; }
+.t-vogue-editorial .inv-amp { font-style: italic; font-size: 2.8rem; color: var(--accent); }
+
+.t-vogue-editorial .inv-card {
+    border-radius: 0;
+    border: 1px solid #111;
+    box-shadow: 8px 8px 0 rgba(17, 17, 17, .06);
+}
+.t-vogue-editorial .inv-event { border-top: 3px solid var(--accent); }
+.t-vogue-editorial .inv-event__type {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 2.15rem;
+    color: var(--ink);
+}
+.t-vogue-editorial .inv-countdown div { border-radius: 0; border: 1px solid #111; }
+.t-vogue-editorial .inv-countdown b { color: var(--ink); font-family: var(--font-display); font-size: 2rem; }
+.t-vogue-editorial .inv-gallery a { border-radius: 0; border: 1px solid var(--line); }
+.t-vogue-editorial .inv-gallery img { filter: grayscale(.65); transition: filter .5s ease, transform .6s ease; }
+.t-vogue-editorial .inv-gallery a:hover img { filter: none; }
+.t-vogue-editorial .inv-input,
+.t-vogue-editorial .inv-radios label,
+.t-vogue-editorial .inv-wish { border-radius: 0; }
+.t-vogue-editorial .inv-music { background: #111; color: #fff; }
+.t-vogue-editorial .inv-footer { background: #111; color: rgba(255, 255, 255, .75); }
+.t-vogue-editorial .inv-footer a { color: #fff; }

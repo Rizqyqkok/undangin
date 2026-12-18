@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <linearGradient id="im-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffefb"/>
+      <stop offset="52%" stop-color="#f7f1e7"/>
+      <stop offset="100%" stop-color="#ece1cf"/>
+    </linearGradient>
+    <radialGradient id="im-wax-g" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ead098"/>
+      <stop offset="55%" stop-color="#c39a55"/>
+      <stop offset="100%" stop-color="#8b672c"/>
+    </radialGradient>
+  </defs>
+  <rect width="300" height="400" fill="url(#im-bg)"/>
+  <!-- Subtle Marble Veins -->
+  <g fill="none" stroke="#b99352" stroke-opacity=".14">
+    <path d="M-10 50 Q80 95 160 150 T310 240" stroke-width="1.5"/>
+    <path d="M-10 280 Q100 220 190 270 T315 330" stroke-width="1"/>
+    <path d="M50 -10 Q110 85 95 190 T210 410" stroke-width=".8"/>
+  </g>
+  <!-- Palais Double Frame & Scalloped Corners -->
+  <rect x="14" y="14" width="272" height="372" rx="3" fill="none" stroke="#b38b48" stroke-width="1.2" opacity=".7"/>
+  <rect x="21" y="21" width="258" height="358" rx="2" fill="none" stroke="#b38b48" stroke-width=".65" opacity=".45"/>
+  <path d="M14 46 C28 46 46 28 46 14 M286 46 C272 46 254 28 254 14 M14 354 C28 354 46 372 46 386 M286 354 C272 354 254 372 254 386" fill="none" stroke="#b38b48" stroke-width="1.2" opacity=".8"/>
+  <!-- Laurel Wreath + Wax Seal -->
+  <g transform="translate(150 96)">
+    <g fill="none" stroke="#b38b48" stroke-width="1" opacity=".8">
+      <path d="M0 38 C-24 34 -38 14 -35 -10 C-32 -24 -22 -34 -8 -37"/>
+      <path d="M0 38 C24 34 38 14 35 -10 C32 -24 22 -34 8 -37"/>
+      <ellipse cx="-32" cy="8" rx="5.5" ry="2.2" transform="rotate(-35 -32 8)" fill="#b38b48" fill-opacity=".22"/>
+      <ellipse cx="-34" cy="-8" rx="5.5" ry="2.2" transform="rotate(-10 -34 -8)" fill="#b38b48" fill-opacity=".22"/>
+      <ellipse cx="32" cy="8" rx="5.5" ry="2.2" transform="rotate(35 32 8)" fill="#b38b48" fill-opacity=".22"/>
+      <ellipse cx="34" cy="-8" rx="5.5" ry="2.2" transform="rotate(10 34 -8)" fill="#b38b48" fill-opacity=".22"/>
+    </g>
+    <path d="M0 -25 C12 -26 24 -18 26 -6 C28 6 23 19 12 24 C2 29 -13 27 -20 18 C-28 9 -28 -7 -20 -16 C-14 -22 -7 -24 0 -25 Z" fill="url(#im-wax-g)"/>
+    <circle cx="0" cy="0" r="19" fill="none" stroke="#fbf0d4" stroke-width=".9" stroke-opacity=".8"/>
+    <text x="0" y="4.5" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="600" letter-spacing="1" fill="#fffaf0">R&amp;C</text>
+  </g>
+  <!-- Typography -->
+  <text x="150" y="156" text-anchor="middle" font-family="Georgia, serif" font-size="8.2" letter-spacing="3.2" fill="#88652c">THE MARRIAGE OF</text>
+  <text x="150" y="196" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="30" fill="#261f19">Rafael</text>
+  <text x="150" y="216" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#b38b48">&amp;</text>
+  <text x="150" y="244" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="30" fill="#261f19">Clarissa</text>
+  <line x1="92" y1="258" x2="208" y2="258" stroke="#b38b48" stroke-opacity=".5" stroke-width=".8"/>
+  <text x="150" y="278" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" letter-spacing="2" fill="#6f6356">SABTU · 12 JUNI 2027</text>
+  <!-- Couture Button -->
+  <rect x="76" y="306" width="148" height="32" rx="3" fill="#2b221a" stroke="#c39a55" stroke-width=".9"/>
+  <text x="150" y="326" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="2" fill="#f9eed7">BUKA UNDANGAN</text>
+</svg>

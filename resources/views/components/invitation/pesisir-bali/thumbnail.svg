@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <linearGradient id="pb-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="56%" stop-color="#e9f5fa"/>
+      <stop offset="100%" stop-color="#cfe5f0"/>
+    </linearGradient>
+    <g id="pb-fl">
+      <g fill="#ffffff" stroke="#1e5f7a" stroke-opacity=".24" stroke-width=".9">
+        <ellipse cx="0" cy="-14" rx="7.5" ry="13"/>
+        <ellipse cx="0" cy="-14" rx="7.5" ry="13" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-14" rx="7.5" ry="13" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-14" rx="7.5" ry="13" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-14" rx="7.5" ry="13" transform="rotate(288)"/>
+      </g>
+      <circle r="6" fill="#f3c769"/>
+    </g>
+  </defs>
+  <rect width="300" height="400" fill="url(#pb-bg)"/>
+  <!-- Coastal Waves Bottom -->
+  <path d="M0 326 Q75 304 150 326 T300 326 V400 H0 Z" fill="#1e5f7a" fill-opacity=".1"/>
+  <path d="M0 348 Q75 326 150 348 T300 348 V400 H0 Z" fill="#1e5f7a" fill-opacity=".15"/>
+  <!-- Arched Window -->
+  <path d="M22 380 V142 C22 68 78 22 150 22 C222 22 278 68 278 142 V380 Z" fill="#ffffff" fill-opacity=".42" stroke="#1e5f7a" stroke-opacity=".34" stroke-width="1.4"/>
+  <!-- Kamboja Flowers -->
+  <use href="#pb-fl" transform="translate(56 64) rotate(-14)"/>
+  <use href="#pb-fl" transform="translate(242 332) scale(1.15) rotate(22)"/>
+  <!-- Typography -->
+  <text x="150" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="600" letter-spacing="2.8" fill="#1e5f7a">BY THE OCEAN · BALI</text>
+  <text x="150" y="176" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="33" fill="#16485e">Kevin</text>
+  <text x="150" y="200" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#c49a6c">&amp;</text>
+  <text x="150" y="234" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="33" fill="#16485e">Jessica</text>
+  <text x="150" y="266" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" letter-spacing="1.4" fill="#527080">Sabtu, 24 Juli 2027</text>
+  <rect x="84" y="308" width="132" height="32" rx="16" fill="#1e5f7a"/>
+  <text x="150" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#ffffff">Buka Undangan</text>
+</svg>

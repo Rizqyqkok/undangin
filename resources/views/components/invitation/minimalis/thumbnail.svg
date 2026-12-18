@@ -1,11 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
-  <rect width="300" height="400" fill="#fbfaf8"/>
-  <rect x="14" y="14" width="272" height="372" fill="none" stroke="#1d1d1b" stroke-opacity=".15"/>
-  <line x1="150" y1="36" x2="150" y2="90" stroke="#1d1d1b" stroke-opacity=".4"/>
-  <text x="150" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" letter-spacing="4" fill="#6b6a66">YOU ARE INVITED</text>
-  <text x="150" y="200" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#1d1d1b">Syukuran Arka</text>
-  <text x="150" y="232" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#1d1d1b">Sabtu, 10 April 2027</text>
-  <rect x="95" y="280" width="110" height="28" rx="2" fill="#1d1d1b"/>
-  <text x="150" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" letter-spacing="2" font-weight="700" fill="#fbfaf8">BUKA UNDANGAN</text>
-  <line x1="150" y1="310" x2="150" y2="364" stroke="#1d1d1b" stroke-opacity=".4"/>
+  <defs>
+    <linearGradient id="mn-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fcfbf9"/>
+      <stop offset="100%" stop-color="#f2efe9"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="400" fill="url(#mn-bg)"/>
+  <rect x="16" y="16" width="268" height="368" fill="none" stroke="#1b1a18" stroke-opacity=".16" stroke-width="1"/>
+  <!-- Minimalist Corner Ticks -->
+  <path d="M16 32 H32 V16 M284 32 H268 V16 M16 368 H32 V384 M284 368 H268 V384" fill="none" stroke="#1b1a18" stroke-opacity=".35" stroke-width="1"/>
+  <!-- Top & Bottom Hairline Rules -->
+  <line x1="150" y1="36" x2="150" y2="82" stroke="#1b1a18" stroke-opacity=".35" stroke-width=".9"/>
+  <line x1="150" y1="346" x2="150" y2="372" stroke="#1b1a18" stroke-opacity=".35" stroke-width=".9"/>
+  <!-- Typography -->
+  <text x="150" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="600" letter-spacing="3.6" fill="#65625b">YOU ARE INVITED</text>
+  <text x="150" y="182" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="31" fill="#1b1a18">Syukuran</text>
+  <text x="150" y="218" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="31" fill="#1b1a18">Arka</text>
+  <line x1="78" y1="242" x2="222" y2="242" stroke="#1b1a18" stroke-opacity=".16" stroke-width=".8"/>
+  <text x="150" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" letter-spacing="2.4" fill="#65625b">10 APRIL 2027</text>
+  <line x1="78" y1="274" x2="222" y2="274" stroke="#1b1a18" stroke-opacity=".16" stroke-width=".8"/>
+  <rect x="82" y="302" width="136" height="32" rx="2" fill="#1b1a18"/>
+  <text x="150" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="2.2" fill="#faf8f5">BUKA UNDANGAN</text>
 </svg>

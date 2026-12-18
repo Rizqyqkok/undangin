@@ -1,0 +1,37 @@
+{
+  "name": "Pesisir Bali",
+  "category": "Romantis",
+  "description": "Biru samudra Uluwatu yang segar berpadu putih mutiara, bunga kamboja tropis, dan aksen pasir emas yang elegan.",
+  "is_premium": false,
+  "sort": 10,
+  "fonts": "Playfair+Display:ital,wght@0,400;0,600;1,400&family=Parisienne&family=DM+Sans:wght@400;500;600",
+  "schema": { "extends": "base" },
+  "sample_data": {
+    "type": "wedding",
+    "couple": {
+      "order": "groom_first",
+      "groom": { "name": "Kevin Pramudya Gunawan, S.T.", "nickname": "Kevin", "instagram": "kevin.pramudya" },
+      "bride": { "name": "Jessica Tanaya Wijaya, S.E.", "nickname": "Jessica", "instagram": "jessicatanaya" }
+    },
+    "parents": {
+      "groom": { "father": "Andreas Gunawan", "mother": "Melissa Susanto", "child_order": "Putra kedua" },
+      "bride": { "father": "Handoko Wijaya", "mother": "Stephanie Lin", "child_order": "Putri pertama" }
+    },
+    "quote": {
+      "text": "Cinta kita sedalam lautan dan setenang cakrawala tempat ombak dan langit bertemu.",
+      "source": "Kevin & Jessica"
+    },
+    "events": [
+      { "type": "pemberkatan", "name": "Cliffside Blessing", "date": "2027-07-24", "time_start": "16:00", "time_end": "17:30", "timezone": "WITA", "venue": "Tirtha Bridal Glass Chapel", "address": "Jl. Uluwatu, Br. Dinas Karang Boma, Pecatu, Badung, Bali", "map_url": "https://maps.google.com/?q=Tirtha+Uluwatu+Bali" },
+      { "type": "resepsi", "name": "Oceanfront Dinner", "date": "2027-07-24", "time_start": "18:30", "time_end": "21:30", "timezone": "WITA", "venue": "Tirtha Dining Pavilion", "address": "Jl. Uluwatu, Br. Dinas Karang Boma, Pecatu, Badung, Bali", "map_url": "https://maps.google.com/?q=Tirtha+Uluwatu+Bali" }
+    ],
+    "envelope": {
+      "accounts": [
+        { "bank": "BCA", "number": "7720193847", "holder": "Kevin Pramudya Gunawan" },
+        { "bank": "Mandiri", "number": "1450019283746", "holder": "Jessica Tanaya Wijaya" }
+      ],
+      "address": "Jl. Pantai Berawa No. 88, Canggu, Badung, Bali"
+    },
+    "sections": { "quote": true, "couple": true, "parents": true, "countdown": true, "events": true, "gallery": true, "rsvp": true, "wishes": true, "envelope": true, "music": true }
+  }
+}

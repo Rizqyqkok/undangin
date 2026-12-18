@@ -45,7 +45,7 @@ class InvitationRenderer
             $response->setEtag(sha1($response->getContent()));
             $response->isNotModified(request());
         } elseif ($mode === 'sample') {
-            $response->headers->set('Cache-Control', 'public, max-age=300, s-maxage=3600');
+            $response->headers->set('Cache-Control', app()->isLocal() ? 'no-cache, must-revalidate' : 'public, max-age=300, s-maxage=3600');
         } else {
             $response->headers->set('Cache-Control', 'private, no-store');
         }
@@ -90,6 +90,7 @@ class InvitationRenderer
             'wishes_has_more' => $hasMore,
             'theme_css' => $this->themeCss($inv->template),
             'theme_color' => $this->themeColor($inv->template),
+            'fonts_url' => $this->fontsUrl($inv->template),
             'preload_image' => $cover?->isReady() ? $cover->url() : null,
             'og' => [
                 'title' => Str::limit($title, 90),
@@ -146,5 +147,23 @@ class InvitationRenderer
     private function themeColor(Template $template): string
     {
         return preg_match('/--bg:\s*(#[0-9a-fA-F]{3,8})/', $this->themeCss($template), $m) ? $m[1] : '#ffffff';
+    }
+
+    private function fontsUrl(Template $template): ?string
+    {
+        $file = TemplateRegistry::basePath($template->component).DIRECTORY_SEPARATOR.'manifest.json';
+        $default = 'Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Cinzel:wght@400;600';
+
+        if (! is_file($file)) {
+            return "https://fonts.googleapis.com/css2?family={$default}&display=swap";
+        }
+
+        $fonts = Cache::rememberForever('theme-fonts:'.$template->component.':'.filemtime($file), function () use ($file, $default) {
+            $manifest = json_decode((string) file_get_contents($file), true);
+
+            return is_array($manifest) && ! empty($manifest['fonts']) ? (string) $manifest['fonts'] : $default;
+        });
+
+        return $fonts !== 'none' ? "https://fonts.googleapis.com/css2?family={$fonts}&display=swap" : null;
     }
 }

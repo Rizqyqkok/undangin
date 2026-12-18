@@ -1,0 +1,228 @@
+.t-istana-marmer {
+    --bg-outer: #e9e1d4;
+    --bg: #fcfaf6;
+    --bg-alt: #f4eee4;
+    --ink: #261f19;
+    --muted: #6f6356;
+    --accent: #b38b48;
+    --accent-dark: #88652c;
+    --accent-ink: #ffffff;
+    --card: #ffffff;
+    --line: rgba(179, 139, 72, .28);
+    --heading: #2d241c;
+    --radius: 6px;
+    --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+    --font-body: "Jost", system-ui, -apple-system, sans-serif;
+    --font-script: "Pinyon Script", "Great Vibes", cursive;
+    --cover-bg: linear-gradient(170deg, #fffefb 0%, #f7f2e8 52%, #eee4d4 100%);
+    --cover-ink: #261f19;
+    --cover-overlay: linear-gradient(180deg, rgba(24, 18, 13, .42) 0%, rgba(24, 18, 13, .68) 100%);
+}
+
+.t-istana-marmer .inv-app {
+    box-shadow: 0 0 70px rgba(40, 30, 18, .18), 0 0 0 1px rgba(179, 139, 72, .22);
+}
+
+/* Carrara Veined Marble Texture */
+.t-istana-marmer .im-marble,
+.t-istana-marmer .im-marble-veil {
+    background-image:
+        radial-gradient(ellipse at 18% 12%, rgba(185, 147, 82, .08), transparent 55%),
+        radial-gradient(ellipse at 85% 88%, rgba(162, 136, 98, .1), transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23b38b48' stroke-opacity='.09'%3E%3Cpath d='M-10 40 Q80 75 150 130 T330 220' stroke-width='1.4'/%3E%3Cpath d='M-10 210 Q110 175 190 245 T330 290' stroke-width='.9'/%3E%3Cpath d='M40 -10 Q120 90 95 190 T210 330' stroke-width='.7'/%3E%3C/g%3E%3C/svg%3E");
+}
+.t-istana-marmer .im-marble-veil { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.t-istana-marmer .inv-cover--photo .im-marble-veil { opacity: 0; }
+
+/* Cover */
+.t-istana-marmer .inv-cover {
+    overflow: hidden;
+    padding: 4.25rem 2.25rem 3rem;
+}
+.t-istana-marmer .inv-cover > *:not(.inv-cover__photo):not(.im-marble-veil):not(.im-frame) {
+    position: relative;
+    z-index: 2;
+}
+.t-istana-marmer .im-frame {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+.t-istana-marmer .im-frame svg { width: 100%; height: 100%; display: block; }
+.t-istana-marmer .im-seal {
+    width: 106px;
+    height: 106px;
+    margin: 0 auto .75rem;
+    filter: drop-shadow(0 10px 18px rgba(105, 76, 30, .28));
+}
+.t-istana-marmer .im-seal svg { width: 100%; height: 100%; display: block; }
+
+.t-istana-marmer .inv-eyebrow {
+    font-size: .7rem;
+    letter-spacing: .3em;
+    color: var(--accent-dark);
+    font-weight: 500;
+}
+.t-istana-marmer .inv-cover--photo .inv-eyebrow { color: #f3dfb7; }
+.t-istana-marmer .inv-names {
+    font-family: var(--font-script);
+    font-size: clamp(3rem, 13.5vw, 4.1rem);
+    color: var(--heading);
+    margin: .5rem 0 .35rem;
+    line-height: 1.08;
+}
+.t-istana-marmer .inv-cover--photo .inv-names { color: #fff; }
+.t-istana-marmer .inv-date {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.16rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.t-istana-marmer .inv-cover--photo .inv-date { color: rgba(255, 255, 255, .92); }
+.t-istana-marmer .inv-to {
+    margin-top: 1.65rem;
+    padding: .95rem 1.5rem;
+    background: rgba(255, 255, 255, .78);
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 26px -18px rgba(55, 39, 18, .28);
+    backdrop-filter: blur(8px);
+    border-radius: 4px;
+    color: var(--muted);
+}
+.t-istana-marmer .inv-cover--photo .inv-to {
+    background: rgba(24, 19, 14, .52);
+    border-color: rgba(240, 214, 159, .45);
+    color: rgba(255, 255, 255, .85);
+}
+.t-istana-marmer .inv-to strong {
+    color: var(--heading);
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+}
+.t-istana-marmer .inv-cover--photo .inv-to strong { color: #fff; }
+
+/* Couture Buttons */
+.t-istana-marmer .inv-btn {
+    border-radius: 3px;
+    background: linear-gradient(135deg, #2b221a 0%, #3d3024 100%);
+    color: #f9eed7;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    font-size: .76rem;
+    font-weight: 500;
+    padding: .82rem 1.75rem;
+    box-shadow: inset 0 0 0 1px rgba(214, 181, 118, .5), 0 14px 26px -14px rgba(32, 24, 16, .6);
+}
+.t-istana-marmer .inv-btn--ghost {
+    background: transparent;
+    color: var(--accent-dark);
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+.t-istana-marmer .inv-btn--sm { padding: .48rem 1.05rem; font-size: .72rem; letter-spacing: .12em; }
+
+/* Divider & Headings */
+.t-istana-marmer .im-divider {
+    background: var(--bg);
+    padding: .25rem 1.5rem;
+    display: flex;
+    justify-content: center;
+}
+.t-istana-marmer .im-divider svg { width: 240px; height: 26px; display: block; }
+.t-istana-marmer .inv-heading {
+    font-family: var(--font-display);
+    font-size: 1.95rem;
+    letter-spacing: .04em;
+    color: var(--heading);
+}
+.t-istana-marmer .inv-script {
+    font-size: 3.1rem;
+    color: var(--accent-dark);
+}
+.t-istana-marmer .inv-quote p {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.28rem;
+    line-height: 1.65;
+}
+.t-istana-marmer .inv-quote cite {
+    color: var(--accent-dark);
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    font-size: .76rem;
+}
+
+/* Cameo Oval Double-Ring Portraits */
+.t-istana-marmer .inv-person__photo {
+    width: 176px;
+    height: 220px;
+    border-radius: 50%;
+    padding: 6px;
+    background: #fff;
+    border: 1.5px solid var(--accent);
+    box-shadow: 0 0 0 6px #fcfaf6, 0 0 0 7px rgba(179, 139, 72, .32), 0 18px 34px -20px rgba(45, 34, 20, .5);
+}
+.t-istana-marmer .inv-person__photo img { border-radius: 50%; }
+.t-istana-marmer .inv-person__name {
+    font-family: var(--font-display);
+    font-size: 1.58rem;
+    color: var(--heading);
+}
+.t-istana-marmer .inv-amp {
+    font-size: 3.6rem;
+    color: var(--accent);
+}
+
+/* Palais Double-Hairline Cards */
+.t-istana-marmer .inv-card {
+    background: #ffffff;
+    border: 1px solid rgba(179, 139, 72, .35);
+    outline: 1px solid rgba(179, 139, 72, .16);
+    outline-offset: -6px;
+    padding: 1.85rem 1.4rem;
+    box-shadow: 0 22px 44px -28px rgba(46, 34, 18, .3);
+}
+.t-istana-marmer .inv-event__type {
+    font-family: var(--font-script);
+    font-size: 2.7rem;
+    color: var(--accent-dark);
+}
+.t-istana-marmer .inv-event__date {
+    font-family: var(--font-display);
+    font-size: 1.22rem;
+    letter-spacing: .04em;
+}
+.t-istana-marmer .inv-countdown div {
+    background: #ffffff;
+    border: 1px solid rgba(179, 139, 72, .34);
+    border-radius: 4px;
+    box-shadow: 0 12px 24px -18px rgba(46, 34, 18, .28);
+}
+.t-istana-marmer .inv-countdown b {
+    font-family: var(--font-display);
+    color: var(--accent-dark);
+    font-size: 1.9rem;
+}
+.t-istana-marmer .inv-gallery a {
+    border-radius: 4px;
+    border: 1px solid rgba(179, 139, 72, .25);
+}
+.t-istana-marmer .inv-input {
+    border-radius: 4px;
+    background: #fcfaf6;
+    border-color: rgba(179, 139, 72, .35);
+}
+.t-istana-marmer .inv-radios label { border-radius: 4px; background: #fcfaf6; border-color: rgba(179, 139, 72, .3); }
+.t-istana-marmer .inv-wish { border-radius: 4px; background: #faf7f0; border-color: rgba(179, 139, 72, .22); }
+.t-istana-marmer .inv-account {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f3ea 100%);
+}
+.t-istana-marmer .inv-music {
+    background: #2b221a;
+    color: #f3dfb7;
+    box-shadow: 0 0 0 1.5px var(--accent), 0 10px 24px -8px rgba(38, 31, 25, .6);
+}
+.t-istana-marmer .inv-footer {
+    background: #f2ebe0;
+    border-top: 1px solid var(--line);
+}

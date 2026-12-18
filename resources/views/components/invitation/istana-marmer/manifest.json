@@ -1,0 +1,38 @@
+{
+  "name": "Istana Marmer",
+  "category": "Elegan",
+  "description": "Kemewahan Palais Paris berbalut tekstur marmer Carrara gading, segel lilin monogram, dan bingkai emas sampanye klasik.",
+  "is_premium": true,
+  "sort": 5,
+  "fonts": "Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@400;500;600",
+  "schema": { "extends": "base" },
+  "sample_data": {
+    "type": "wedding",
+    "couple": {
+      "order": "groom_first",
+      "groom": { "name": "Rafael Wijaya Kusuma, M.Sc.", "nickname": "Rafael", "instagram": "rafael.wk" },
+      "bride": { "name": "Clarissa Aurelia Tanoto, B.A.", "nickname": "Clarissa", "instagram": "clarissaaurelia" }
+    },
+    "parents": {
+      "groom": { "father": "Gunawan Wijaya", "mother": "Lidya Hartini", "child_order": "Putra pertama" },
+      "bride": { "father": "Hendra Tanoto", "mother": "Veronica Halim", "child_order": "Putri kedua" }
+    },
+    "quote": {
+      "text": "Kasih itu sabar; kasih itu murah hati; ia tidak cemburu. Ia menutupi segala sesuatu, percaya segala sesuatu, mengharapkan segala sesuatu.",
+      "source": "1 Korintus 13: 4–7"
+    },
+    "events": [
+      { "type": "pemberkatan", "name": "Holy Matrimony", "date": "2027-06-12", "time_start": "10:00", "time_end": "11:30", "timezone": "WIB", "venue": "Gereja Katedral Jakarta", "address": "Jl. Katedral No. 7B, Pasar Baru, Jakarta Pusat", "map_url": "https://maps.google.com/?q=Gereja+Katedral+Jakarta" },
+      { "type": "resepsi", "name": "Evening Gala Reception", "date": "2027-06-12", "time_start": "18:30", "time_end": "21:30", "timezone": "WIB", "venue": "Grand Ballroom, Hotel Mulia Senayan", "address": "Jl. Asia Afrika, Senayan, Jakarta Pusat", "map_url": "https://maps.google.com/?q=Hotel+Mulia+Senayan" }
+    ],
+    "envelope": {
+      "intro": "Doa restu dan kehadiran Anda di hari istimewa kami merupakan hadiah paling berharga. Bagi yang ingin mengirimkan tanda kasih:",
+      "accounts": [
+        { "bank": "BCA", "number": "5270981234", "holder": "Rafael Wijaya Kusuma" },
+        { "bank": "OCBC", "number": "02819928371", "holder": "Clarissa Aurelia Tanoto" }
+      ],
+      "address": "Menteng Park Residence, Jl. Cikini Raya No. 79, Jakarta Pusat"
+    },
+    "sections": { "quote": true, "couple": true, "parents": true, "countdown": true, "events": true, "gallery": true, "rsvp": true, "wishes": true, "envelope": true, "music": true }
+  }
+}

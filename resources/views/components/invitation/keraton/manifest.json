@@ -1,9 +1,10 @@
 {
   "name": "Keraton",
   "category": "Tradisional",
-  "description": "Kemegahan adat Jawa: hijau zamrud, emas, ornamen gunungan dan motif kawung.",
+  "description": "Kemegahan adat Jawa kelas bangsawan: beludru zamrud tua, foil emas 24K, ukiran gunungan dan batik kawung.",
   "is_premium": true,
   "sort": 2,
+  "fonts": "Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600",
   "schema": { "extends": "base" },
   "sample_data": {
     "type": "wedding",

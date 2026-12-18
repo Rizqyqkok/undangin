@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <radialGradient id="pu-bg" cx="50%" cy="24%" r="92%">
+      <stop offset="0%" stop-color="#fffbf2"/>
+      <stop offset="58%" stop-color="#f6e9d2"/>
+      <stop offset="100%" stop-color="#e5cda6"/>
+    </radialGradient>
+  </defs>
+  <rect width="300" height="400" fill="url(#pu-bg)"/>
+  <circle cx="150" cy="196" r="102" fill="none" stroke="#b87c2a" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 5"/>
+  <!-- Carved Balinese Frame -->
+  <rect x="14" y="14" width="272" height="372" rx="6" fill="none" stroke="#b87c2a" stroke-width="1.4" opacity=".7"/>
+  <path d="M14 52 H42 V14 M286 52 H258 V14 M14 348 H42 V386 M286 348 H258 V386" fill="none" stroke="#9c4a2d" stroke-width="1.2" opacity=".6"/>
+  <rect x="22" y="22" width="256" height="356" rx="3" fill="none" stroke="#b87c2a" stroke-width=".65" opacity=".45"/>
+  <!-- Sacred Padma Lotus -->
+  <g transform="translate(86 50) scale(.72)" fill="none" stroke="#b87c2a" stroke-width="1.4">
+    <path d="M90 12 C104 34 104 60 90 78 C76 60 76 34 90 12 Z" fill="#b87c2a" fill-opacity=".22"/>
+    <path d="M90 78 C64 68 48 46 50 22 C70 32 84 52 90 78 Z" fill="#b87c2a" fill-opacity=".14"/>
+    <path d="M90 78 C116 68 132 46 130 22 C110 32 96 52 90 78 Z" fill="#b87c2a" fill-opacity=".14"/>
+    <path d="M90 78 C52 78 24 62 16 40 C42 44 68 58 90 78 Z"/>
+    <path d="M90 78 C128 78 156 62 164 40 C138 44 112 58 90 78 Z"/>
+    <circle cx="90" cy="48" r="4.5" fill="#9c4a2d" stroke="none"/>
+  </g>
+  <!-- Typography -->
+  <text x="150" y="126" text-anchor="middle" font-family="Georgia, serif" font-size="8.2" letter-spacing="2.8" fill="#9c4a2d">OM SWASTYASTU · PAWIWAHAN</text>
+  <text x="150" y="182" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="31" fill="#4a2a16">Mahendra</text>
+  <text x="150" y="206" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#b87c2a">&amp;</text>
+  <text x="150" y="240" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="33" fill="#4a2a16">Sari</text>
+  <text x="150" y="272" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" letter-spacing="1.4" fill="#765c44">Minggu, 22 Agustus 2027</text>
+  <rect x="84" y="310" width="132" height="32" rx="16" fill="#9c4a2d"/>
+  <text x="150" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#fdf6ea">Buka Undangan</text>
+</svg>

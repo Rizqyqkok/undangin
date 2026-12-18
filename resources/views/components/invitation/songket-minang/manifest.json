@@ -1,0 +1,37 @@
+{
+  "name": "Songket Nusantara",
+  "category": "Tradisional",
+  "description": "Keagungan kain tenun songket merah marun dan benang emas dengan motif pucuk rebung khas Minangkabau & Melayu.",
+  "is_premium": false,
+  "sort": 11,
+  "fonts": "Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600",
+  "schema": { "extends": "base" },
+  "sample_data": {
+    "type": "wedding",
+    "couple": {
+      "order": "bride_first",
+      "groom": { "name": "Farhan Pratama Sutan Mudo, S.H.", "nickname": "Farhan", "instagram": "farhan.sutan" },
+      "bride": { "name": "Intan Permata Sari, S.Ked.", "nickname": "Intan", "instagram": "intan.permata" }
+    },
+    "parents": {
+      "groom": { "father": "H. Syahrul Datuk Rajo", "mother": "Hj. Marlina", "child_order": "Putra pertama" },
+      "bride": { "father": "Drs. H. Zulkifli Rahman", "mother": "Hj. Nurlaila", "child_order": "Putri kedua" }
+    },
+    "quote": {
+      "text": "Adat basandi syarak, syarak basandi Kitabullah — semoga mahligai rumah tangga kami selalu diberkahi dan tenteram.",
+      "source": "Falsafah Minangkabau"
+    },
+    "events": [
+      { "type": "akad", "name": "Akad Nikah", "date": "2027-11-06", "time_start": "08:30", "time_end": "10:30", "timezone": "WIB", "venue": "Masjid Raya Sumatera Barat", "address": "Jl. Khatib Sulaiman, Alai Parak Kopi, Padang", "map_url": "https://maps.google.com/?q=Masjid+Raya+Sumatera+Barat" },
+      { "type": "resepsi", "name": "Baralek Gadang", "date": "2027-11-06", "time_start": "11:30", "time_end": "16:00", "timezone": "WIB", "venue": "Ballroom Hotel Pangeran Beach", "address": "Jl. Ir. H. Juanda No. 79, Padang", "map_url": "https://maps.google.com/?q=Hotel+Pangeran+Beach+Padang" }
+    ],
+    "envelope": {
+      "accounts": [
+        { "bank": "Bank Nagari", "number": "2100021045678", "holder": "Intan Permata Sari" },
+        { "bank": "Mandiri", "number": "1110098765432", "holder": "Farhan Pratama" }
+      ],
+      "address": "Jl. Sudirman No. 28, Padang Barat, Kota Padang 25112"
+    },
+    "sections": { "quote": true, "couple": true, "parents": true, "countdown": true, "events": true, "gallery": true, "rsvp": true, "wishes": true, "envelope": true, "music": true }
+  }
+}

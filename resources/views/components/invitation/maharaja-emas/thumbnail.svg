@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <radialGradient id="me-bg" cx="50%" cy="34%" r="78%">
+      <stop offset="0%" stop-color="#2c2113"/>
+      <stop offset="56%" stop-color="#140f0a"/>
+      <stop offset="100%" stop-color="#070504"/>
+    </radialGradient>
+    <linearGradient id="me-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff3c4"/>
+      <stop offset="45%" stop-color="#dfb552"/>
+      <stop offset="100%" stop-color="#9e7420"/>
+    </linearGradient>
+    <linearGradient id="me-gold-h" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a27720"/>
+      <stop offset="35%" stop-color="#f7e29c"/>
+      <stop offset="55%" stop-color="#fff7d6"/>
+      <stop offset="100%" stop-color="#9c701d"/>
+    </linearGradient>
+    <pattern id="me-pat" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M16 2 L30 16 L16 30 L2 16 Z" fill="none" stroke="#d9b04c" stroke-opacity=".08" stroke-width=".8"/>
+    </pattern>
+  </defs>
+  <rect width="300" height="400" fill="url(#me-bg)"/>
+  <rect width="300" height="400" fill="url(#me-pat)"/>
+  <circle cx="150" cy="145" r="95" fill="#d9b04c" fill-opacity=".1"/>
+  <!-- Double Cathedral Gold Arch -->
+  <path d="M20 382 V126 C20 58 76 18 150 18 C224 18 280 58 280 126 V382 Z" fill="none" stroke="url(#me-gold)" stroke-width="1.5" opacity=".85"/>
+  <path d="M29 373 V129 C29 68 81 28 150 28 C219 28 271 68 271 129 V373 Z" fill="none" stroke="url(#me-gold)" stroke-width=".75" stroke-dasharray="2.5 4" opacity=".55"/>
+  <!-- Royal Filigree Crest -->
+  <g transform="translate(86 58)" fill="none" stroke="url(#me-gold-h)" stroke-width="1.2">
+    <path d="M4 34 Q30 34 46 20 Q56 10 64 4 Q72 10 82 20 Q98 34 124 34"/>
+    <path d="M18 39 Q40 39 52 26 Q58 20 64 14 Q70 20 76 26 Q88 39 110 39" opacity=".7"/>
+    <path d="M64 4 L69 14 L64 24 L59 14 Z" fill="url(#me-gold)" fill-opacity=".35"/>
+    <circle cx="64" cy="34" r="2.2" fill="#f8e3a1"/>
+  </g>
+  <!-- Sparkles -->
+  <circle cx="54" cy="96" r="2" fill="#fff2be" opacity=".75"/>
+  <circle cx="246" cy="112" r="1.5" fill="#f8e3a1" opacity=".65"/>
+  <circle cx="44" cy="240" r="1.5" fill="#f8e3a1" opacity=".55"/>
+  <circle cx="252" cy="268" r="2.2" fill="#fff2be" opacity=".7"/>
+  <!-- Typography -->
+  <line x1="88" y1="118" x2="212" y2="118" stroke="#d9b04c" stroke-opacity=".45" stroke-width=".7"/>
+  <text x="150" y="130" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" letter-spacing="3.5" fill="#f5dca0">ROYAL WEDDING</text>
+  <line x1="88" y1="136" x2="212" y2="136" stroke="#d9b04c" stroke-opacity=".45" stroke-width=".7"/>
+  <text x="150" y="186" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="33" fill="url(#me-gold-h)">Arjuna</text>
+  <text x="150" y="208" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#d9b04c">&amp;</text>
+  <text x="150" y="242" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="33" fill="url(#me-gold-h)">Larasati</text>
+  <text x="150" y="274" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" letter-spacing="2.2" fill="#e6d6b5">SABTU · 08 MEI 2027</text>
+  <!-- CTA Button -->
+  <rect x="78" y="310" width="144" height="32" rx="16" fill="url(#me-gold-h)"/>
+  <text x="150" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4" fill="#171106">BUKA UNDANGAN</text>
+</svg>

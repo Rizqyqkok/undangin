@@ -1,0 +1,136 @@
+.t-pesisir-bali {
+    --bg-outer: #d7e5ec;
+    --bg: #f8fbfd;
+    --bg-alt: #ecf4f8;
+    --ink: #173545;
+    --muted: #527080;
+    --accent: #1e5f7a;
+    --accent-sand: #c49a6c;
+    --accent-ink: #ffffff;
+    --card: #ffffff;
+    --line: rgba(30, 95, 122, .16);
+    --heading: #16485e;
+    --radius: 20px;
+    --font-display: "Playfair Display", Georgia, serif;
+    --font-body: "DM Sans", system-ui, sans-serif;
+    --font-script: "Parisienne", "Great Vibes", cursive;
+    --cover-bg: linear-gradient(180deg, #ffffff 0%, #eaf5fa 56%, #d4e8f1 100%);
+    --cover-ink: #173545;
+    --cover-overlay: linear-gradient(180deg, rgba(14, 48, 64, .38), rgba(14, 48, 64, .72));
+}
+
+.t-pesisir-bali .pb-sea {
+    background-image:
+        radial-gradient(ellipse at 100% 0%, rgba(30, 95, 122, .08), transparent 48%),
+        radial-gradient(ellipse at 0% 100%, rgba(196, 154, 108, .12), transparent 48%);
+}
+
+/* Cover */
+.t-pesisir-bali .inv-cover {
+    overflow: hidden;
+    padding: 4.5rem 2rem 3.25rem;
+}
+.t-pesisir-bali .inv-cover > *:not(.inv-cover__photo):not(.pb-window):not(.pb-horizon):not(.pb-flower) {
+    position: relative;
+    z-index: 2;
+}
+.t-pesisir-bali .pb-window {
+    position: absolute;
+    inset: 20px;
+    border-radius: 240px 240px 20px 20px;
+    border: 1.5px solid rgba(30, 95, 122, .28);
+    box-shadow: inset 0 0 0 8px rgba(255, 255, 255, .45);
+    pointer-events: none;
+    z-index: 1;
+}
+.t-pesisir-bali .inv-cover--photo .pb-window {
+    border-color: rgba(255, 255, 255, .52);
+    box-shadow: none;
+}
+.t-pesisir-bali .pb-horizon {
+    position: absolute;
+    left: -5%;
+    right: -5%;
+    bottom: 0;
+    height: 120px;
+    pointer-events: none;
+    z-index: 0;
+}
+.t-pesisir-bali .pb-horizon svg { width: 100%; height: 100%; display: block; }
+.t-pesisir-bali .inv-cover--photo .pb-horizon { opacity: .2; }
+.t-pesisir-bali .pb-flower {
+    position: absolute;
+    width: 112px;
+    pointer-events: none;
+    z-index: 1;
+    filter: drop-shadow(0 8px 16px rgba(22, 72, 94, .18));
+}
+.t-pesisir-bali .pb-flower svg { width: 100%; height: auto; display: block; }
+.t-pesisir-bali .pb-flower--tl { top: 24px; left: 10px; transform: rotate(-16deg); }
+.t-pesisir-bali .pb-flower--br { bottom: 26px; right: 10px; width: 128px; transform: rotate(22deg); }
+
+.t-pesisir-bali .inv-eyebrow {
+    color: var(--accent);
+    letter-spacing: .28em;
+    font-size: .7rem;
+    font-weight: 600;
+}
+.t-pesisir-bali .inv-cover--photo .inv-eyebrow { color: #f6dfad; }
+.t-pesisir-bali .inv-names {
+    font-size: clamp(2.9rem, 13.5vw, 3.9rem);
+    color: var(--heading);
+    margin: .55rem 0 .3rem;
+}
+.t-pesisir-bali .inv-cover--photo .inv-names { color: #fff; }
+.t-pesisir-bali .inv-date { color: var(--muted); font-size: 1.08rem; }
+.t-pesisir-bali .inv-cover--photo .inv-date { color: rgba(255, 255, 255, .92); }
+.t-pesisir-bali .inv-to {
+    margin-top: 1.65rem;
+    padding: .9rem 1.45rem;
+    background: rgba(255, 255, 255, .82);
+    border: 1px solid rgba(30, 95, 122, .2);
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+}
+.t-pesisir-bali .inv-cover--photo .inv-to {
+    background: rgba(14, 48, 64, .52);
+    border-color: rgba(255, 255, 255, .35);
+}
+.t-pesisir-bali .inv-btn {
+    background: linear-gradient(135deg, #1e5f7a 0%, #15455a 100%);
+    box-shadow: 0 12px 24px -12px rgba(21, 69, 90, .6);
+}
+.t-pesisir-bali .inv-btn--ghost {
+    background: transparent;
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.t-pesisir-bali .pb-wave { background: var(--bg); overflow: hidden; }
+.t-pesisir-bali .pb-wave svg { width: 100%; height: 34px; display: block; }
+
+/* Sections */
+.t-pesisir-bali .inv-heading { font-size: 1.92rem; color: var(--heading); }
+.t-pesisir-bali .inv-script { font-size: 3rem; color: var(--accent); }
+.t-pesisir-bali .inv-person__photo {
+    border-radius: 110px 110px 24px 24px;
+    border: 4px solid #fff;
+    box-shadow: 0 0 0 1.5px rgba(196, 154, 108, .48), 0 16px 34px -20px rgba(22, 72, 94, .4);
+}
+.t-pesisir-bali .inv-card {
+    border: 1px solid rgba(30, 95, 122, .14);
+    box-shadow: 0 18px 36px -24px rgba(22, 72, 94, .26);
+}
+.t-pesisir-bali .inv-event {
+    border-top: 4px solid var(--accent-sand);
+}
+.t-pesisir-bali .inv-event__type { font-size: 2.55rem; color: var(--accent); }
+.t-pesisir-bali .inv-countdown div {
+    background: #fff;
+    border: 1px solid rgba(30, 95, 122, .18);
+    border-radius: 16px;
+}
+.t-pesisir-bali .inv-countdown b { color: var(--accent); }
+.t-pesisir-bali .inv-input { background: #f8fbfd; border-color: rgba(30, 95, 122, .22); }
+.t-pesisir-bali .inv-wish { background: #f8fbfd; border-color: rgba(30, 95, 122, .15); }
+.t-pesisir-bali .inv-footer { background: #e1eff5; }

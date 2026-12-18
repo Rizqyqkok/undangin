@@ -43,7 +43,10 @@ class Template extends Model
 
     public function thumbnailUrl(): string
     {
-        return route('templates.thumbnail', $this);
+        $file = \App\Support\TemplateRegistry::thumbnailFile($this->component);
+        $params = $file ? ['v' => filemtime($file)] : [];
+
+        return route('templates.thumbnail', [$this, ...$params]);
     }
 
     /** Sections this template supports (and can be toggled). */

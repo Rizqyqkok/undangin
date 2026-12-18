@@ -1,0 +1,37 @@
+{
+  "name": "Vogue Editorial",
+  "category": "Modern",
+  "description": "Gaya majalah high-fashion editorial dengan tipografi Didone berkarakter tajam, garis presisi Swiss, dan aksen merah burgundy.",
+  "is_premium": false,
+  "sort": 13,
+  "fonts": "Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600",
+  "schema": { "extends": "base" },
+  "sample_data": {
+    "type": "wedding",
+    "couple": {
+      "order": "groom_first",
+      "groom": { "name": "Adrian Hartono", "nickname": "Adrian", "instagram": "adrianhartono" },
+      "bride": { "name": "Michelle Wijaya", "nickname": "Michelle", "instagram": "michellewijaya" }
+    },
+    "parents": {
+      "groom": { "father": "Robert Hartono", "mother": "Caroline Tan", "child_order": "Putra pertama" },
+      "bride": { "father": "Daniel Wijaya", "mother": "Evelyn Kusuma", "child_order": "Putri pertama" }
+    },
+    "quote": {
+      "text": "Love is not merely looking at each other, it is looking outward together in the same direction.",
+      "source": "Antoine de Saint-Exupéry"
+    },
+    "events": [
+      { "type": "pemberkatan", "name": "The Vows", "date": "2027-09-18", "time_start": "15:00", "time_end": "16:30", "timezone": "WIB", "venue": "Atrium Museum MACAN", "address": "AKR Tower Level M, Jl. Panjang No. 5, Kebon Jeruk, Jakarta Barat", "map_url": "https://maps.google.com/?q=Museum+MACAN+Jakarta" },
+      { "type": "resepsi", "name": "Black-Tie Reception", "date": "2027-09-18", "time_start": "18:30", "time_end": "22:00", "timezone": "WIB", "venue": "Soehanna Hall, The Energy Building", "address": "SCBD Lot 11A, Jl. Jend. Sudirman, Jakarta Selatan", "map_url": "https://maps.google.com/?q=Soehanna+Hall+Jakarta" }
+    ],
+    "envelope": {
+      "accounts": [
+        { "bank": "BCA", "number": "0128899445", "holder": "Adrian Hartono" },
+        { "bank": "DBS", "number": "3320194857", "holder": "Michelle Wijaya" }
+      ],
+      "address": "Pacific Place Residence, SCBD, Jakarta Selatan"
+    },
+    "sections": { "quote": true, "couple": true, "parents": true, "countdown": true, "events": true, "gallery": true, "rsvp": true, "wishes": true, "envelope": true, "music": true }
+  }
+}

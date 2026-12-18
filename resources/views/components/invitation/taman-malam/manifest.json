@@ -1,0 +1,37 @@
+{
+  "name": "Taman Malam",
+  "category": "Romantis",
+  "description": "Langit malam indigo bertabur bintang berkelip, bulan sabit keemasan, dan cincin konstelasi yang romantis serta magis.",
+  "is_premium": false,
+  "sort": 9,
+  "fonts": "Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Allura&family=Plus+Jakarta+Sans:wght@400;500;600",
+  "schema": { "extends": "base" },
+  "sample_data": {
+    "type": "wedding",
+    "couple": {
+      "order": "groom_first",
+      "groom": { "name": "Aldebaran Mahendra, S.E.", "nickname": "Aldebaran", "instagram": "aldebaran.m" },
+      "bride": { "name": "Calista Renata Putri, M.Psi.", "nickname": "Calista", "instagram": "calistarenata" }
+    },
+    "parents": {
+      "groom": { "father": "Suryadi Mahendra", "mother": "Kartika Sari", "child_order": "Putra pertama" },
+      "bride": { "father": "Antonius Wijaya", "mother": "Maria Magdalena", "child_order": "Putri kedua" }
+    },
+    "quote": {
+      "text": "Di antara jutaan bintang di langit malam, semesta menuntun dua cahaya untuk bersinar bersama selamanya.",
+      "source": "Aldebaran & Calista"
+    },
+    "events": [
+      { "type": "pemberkatan", "name": "Ceremony", "date": "2027-10-09", "time_start": "16:30", "time_end": "18:00", "timezone": "WIB", "venue": "Sky Garden Glass Chapel", "address": "Jl. Jend. Sudirman Kav. 52–53, SCBD, Jakarta Selatan", "map_url": "https://maps.google.com/?q=SCBD+Jakarta" },
+      { "type": "resepsi", "name": "Starlight Dinner", "date": "2027-10-09", "time_start": "19:00", "time_end": "22:00", "timezone": "WIB", "venue": "The Rooftop Pavilion", "address": "Jl. Jend. Sudirman Kav. 52–53, SCBD, Jakarta Selatan", "map_url": "https://maps.google.com/?q=SCBD+Jakarta" }
+    ],
+    "envelope": {
+      "accounts": [
+        { "bank": "BCA", "number": "6041239876", "holder": "Aldebaran Mahendra" },
+        { "bank": "Mandiri", "number": "1020088776655", "holder": "Calista Renata Putri" }
+      ],
+      "address": "Apartemen Senopati Suites Tower 2, Kebayoran Baru, Jakarta Selatan"
+    },
+    "sections": { "quote": true, "couple": true, "parents": true, "countdown": true, "events": true, "gallery": true, "rsvp": true, "wishes": true, "envelope": true, "music": true }
+  }
+}

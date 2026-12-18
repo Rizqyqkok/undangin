@@ -1,0 +1,37 @@
+{
+  "name": "Sage Botanical",
+  "category": "Botanical",
+  "description": "Daun eukaliptus hijau sage yang teduh di atas kertas linen krem dengan aksen kuningan lembut dan bingkai lengkung organik.",
+  "is_premium": false,
+  "sort": 6,
+  "fonts": "Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;500;600",
+  "schema": { "extends": "base" },
+  "sample_data": {
+    "type": "wedding",
+    "couple": {
+      "order": "groom_first",
+      "groom": { "name": "Fadhil Pratama Putra, S.Kom.", "nickname": "Fadhil", "instagram": "fadhil.pratama" },
+      "bride": { "name": "Nabila Azzahra Putri, S.Farm.", "nickname": "Nabila", "instagram": "nabila.azzahra" }
+    },
+    "parents": {
+      "groom": { "father": "H. Ahmad Fauzi", "mother": "Hj. Nurhayati", "child_order": "Putra pertama" },
+      "bride": { "father": "Ir. Ridwan Kamiluddin", "mother": "Dra. Laila Sari", "child_order": "Putri kedua" }
+    },
+    "quote": {
+      "text": "Semoga Allah menghimpun yang terserak dari keduanya, memberkati mereka berdua dan meningkatkan kualitas keturunan mereka.",
+      "source": "Doa Pengantin"
+    },
+    "events": [
+      { "type": "akad", "name": "Akad Nikah", "date": "2027-07-18", "time_start": "08:00", "time_end": "10:00", "timezone": "WIB", "venue": "Gedong Putih Glasshouse", "address": "Jl. Sersan Bajuri KM 4.7, Cihideung, Bandung Barat", "map_url": "https://maps.google.com/?q=Gedong+Putih+Bandung" },
+      { "type": "resepsi", "name": "Garden Reception", "date": "2027-07-18", "time_start": "11:00", "time_end": "14:30", "timezone": "WIB", "venue": "Taman Gedong Putih", "address": "Jl. Sersan Bajuri KM 4.7, Cihideung, Bandung Barat", "map_url": "https://maps.google.com/?q=Gedong+Putih+Bandung" }
+    ],
+    "envelope": {
+      "accounts": [
+        { "bank": "BSI", "number": "7182930456", "holder": "Fadhil Pratama Putra" },
+        { "bank": "BCA", "number": "4370192837", "holder": "Nabila Azzahra Putri" }
+      ],
+      "address": "Jl. Cipaganti No. 45, Sukajadi, Kota Bandung 40161"
+    },
+    "sections": { "quote": true, "couple": true, "parents": true, "countdown": true, "events": true, "gallery": true, "rsvp": true, "wishes": true, "envelope": true, "music": true }
+  }
+}

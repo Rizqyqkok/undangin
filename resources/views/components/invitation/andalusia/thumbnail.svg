@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <radialGradient id="an-bg" cx="50%" cy="22%" r="95%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#f5f1e6"/>
+      <stop offset="100%" stop-color="#e5decc"/>
+    </radialGradient>
+    <g id="an-star">
+      <rect x="-24" y="-24" width="48" height="48" fill="none" stroke="#c39a45" stroke-width="1.1"/>
+      <rect x="-24" y="-24" width="48" height="48" transform="rotate(45)" fill="none" stroke="#c39a45" stroke-width="1.1"/>
+      <circle r="10" fill="none" stroke="#c39a45" stroke-width=".8"/>
+    </g>
+  </defs>
+  <rect width="300" height="400" fill="url(#an-bg)"/>
+  <use href="#an-star" transform="translate(26 52)" opacity=".3"/>
+  <use href="#an-star" transform="translate(274 348)" opacity=".3"/>
+  <!-- Moorish Pointed Arch -->
+  <path d="M22 380 V128 C22 84 74 48 150 20 C226 48 278 84 278 128 V380 Z" fill="#ffffff" fill-opacity=".4" stroke="#c39a45" stroke-width="1.5"/>
+  <path d="M30 372 V132 C30 92 80 58 150 32 C220 58 270 92 270 132 V372 Z" fill="none" stroke="#163b50" stroke-opacity=".35" stroke-width=".85"/>
+  <circle cx="150" cy="20" r="3.5" fill="#c39a45"/>
+  <!-- Top Rosette Emblem -->
+  <g transform="translate(150 86)" fill="none" stroke="#c39a45" stroke-width="1">
+    <rect x="-11" y="-11" width="22" height="22"/>
+    <rect x="-11" y="-11" width="22" height="22" transform="rotate(45)"/>
+    <circle r="3" fill="#163b50" stroke="none"/>
+  </g>
+  <!-- Typography -->
+  <text x="150" y="126" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" letter-spacing="3.2" fill="#163b50">WALIMATUL URSY</text>
+  <text x="150" y="182" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="33" fill="#163b50">Rayhan</text>
+  <text x="150" y="206" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#c39a45">&amp;</text>
+  <text x="150" y="240" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="33" fill="#163b50">Aisyah</text>
+  <text x="150" y="272" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" letter-spacing="1.6" fill="#566b78">Minggu, 05 September 2027</text>
+  <rect x="82" y="310" width="136" height="32" rx="16" fill="#163b50" stroke="#c39a45" stroke-width="1"/>
+  <text x="150" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#faf8f2">Buka Undangan</text>
+</svg>

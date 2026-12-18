@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <linearGradient id="st-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffaf4"/>
+      <stop offset="55%" stop-color="#f7e5d3"/>
+      <stop offset="100%" stop-color="#e9c5aa"/>
+    </linearGradient>
+    <radialGradient id="st-sun-g" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#df865e" stop-opacity=".6"/>
+      <stop offset="65%" stop-color="#df865e" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#df865e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="300" height="400" fill="url(#st-bg)"/>
+  <circle cx="150" cy="118" r="82" fill="url(#st-sun-g)"/>
+  <!-- Boho Arch -->
+  <path d="M24 380 V142 C24 68 78 24 150 24 C222 24 276 68 276 142 V380 Z" fill="none" stroke="#b8563a" stroke-opacity=".42" stroke-width="1.4"/>
+  <!-- Left & Right Pampas -->
+  <g stroke="#b86b4a" fill="#c77a57" fill-opacity=".35" stroke-width="1.1">
+    <path d="M10 398 Q26 330 64 252" fill="none"/>
+    <ellipse cx="42" cy="306" rx="14" ry="6" transform="rotate(-48 42 306)"/>
+    <ellipse cx="56" cy="276" rx="14" ry="6" transform="rotate(-40 56 276)"/>
+    <path d="M290 398 Q274 330 236 252" fill="none"/>
+    <ellipse cx="258" cy="306" rx="14" ry="6" transform="rotate(48 258 306)"/>
+    <ellipse cx="244" cy="276" rx="14" ry="6" transform="rotate(40 244 276)"/>
+  </g>
+  <!-- Typography -->
+  <text x="150" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" font-weight="600" letter-spacing="2.8" fill="#b8563a">SUNSET WEDDING</text>
+  <text x="150" y="176" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="34" fill="#5a2b1d">Bima</text>
+  <text x="150" y="200" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#b8563a">&amp;</text>
+  <text x="150" y="234" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="34" fill="#5a2b1d">Kirana</text>
+  <text x="150" y="266" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="1.2" fill="#7c5b4d">Sabtu, 14 Agustus 2027</text>
+  <rect x="84" y="308" width="132" height="32" rx="16" fill="#b8563a"/>
+  <text x="150" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#fffaf5">Buka Undangan</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <radialGradient id="sb-bg" cx="50%" cy="15%" r="105%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="58%" stop-color="#f3f5ee"/>
+      <stop offset="100%" stop-color="#e2eadc"/>
+    </radialGradient>
+    <g id="sb-sprig">
+      <path d="M12 132 C30 96 52 60 98 16" fill="none" stroke="#4c6b56" stroke-width="1.2"/>
+      <ellipse cx="28" cy="104" rx="12" ry="6" transform="rotate(-38 28 104)" fill="#5d7f68" opacity=".42"/>
+      <ellipse cx="48" cy="96" rx="13" ry="6" transform="rotate(14 48 96)" fill="#4c6b56" opacity=".5"/>
+      <ellipse cx="38" cy="68" rx="11" ry="5.5" transform="rotate(-52 38 68)" fill="#5d7f68" opacity=".38"/>
+      <ellipse cx="64" cy="70" rx="13" ry="6" transform="rotate(10 64 70)" fill="#4c6b56" opacity=".55"/>
+      <ellipse cx="62" cy="40" rx="11" ry="5" transform="rotate(-40 62 40)" fill="#6d8e77" opacity=".42"/>
+      <ellipse cx="86" cy="42" rx="11" ry="5.5" transform="rotate(16 86 42)" fill="#4c6b56" opacity=".5"/>
+      <ellipse cx="98" cy="16" rx="9" ry="4.5" transform="rotate(-46 98 16)" fill="#4c6b56" opacity=".6"/>
+      <circle cx="52" cy="54" r="2" fill="#b79658"/>
+      <circle cx="76" cy="30" r="1.8" fill="#b79658"/>
+    </g>
+  </defs>
+  <rect width="300" height="400" fill="url(#sb-bg)"/>
+  <!-- Arch Frame -->
+  <path d="M22 380 V142 C22 68 78 22 150 22 C222 22 278 68 278 142 V380 Z" fill="#ffffff" fill-opacity=".42" stroke="#4c6b56" stroke-opacity=".38" stroke-width="1.4"/>
+  <path d="M29 373 V144 C29 76 82 30 150 30 C218 30 271 76 271 144 V373 Z" fill="none" stroke="#b79658" stroke-opacity=".35" stroke-width=".8"/>
+  <!-- Eucalyptus Branches -->
+  <use href="#sb-sprig" transform="translate(106 118) rotate(160)"/>
+  <use href="#sb-sprig" transform="translate(184 260) rotate(-14)"/>
+  <!-- Content -->
+  <rect x="86" y="102" width="128" height="22" rx="11" fill="#4c6b56" fill-opacity=".11"/>
+  <text x="150" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="600" letter-spacing="2.4" fill="#4c6b56">THE WEDDING OF</text>
+  <text x="150" y="176" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="33" fill="#2c4335">Fadhil</text>
+  <text x="150" y="200" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#b79658">&amp;</text>
+  <text x="150" y="234" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="33" fill="#2c4335">Nabila</text>
+  <text x="150" y="266" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="1.4" fill="#5d6e61">Minggu, 18 Juli 2027</text>
+  <rect x="84" y="308" width="132" height="32" rx="16" fill="#4c6b56"/>
+  <text x="150" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#ffffff">Buka Undangan</text>
+</svg>

@@ -1,17 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
   <defs>
-    <radialGradient id="g" cx="50%" cy="0%" r="120%">
-      <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#fbe9e4"/><stop offset="1" stop-color="#f6d9d3"/>
+    <radialGradient id="sk-bg" cx="50%" cy="14%" r="105%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="56%" stop-color="#fcedea"/>
+      <stop offset="100%" stop-color="#f2d5cf"/>
     </radialGradient>
-    <g id="p"><path d="M60 8c10 18 10 34 0 46C50 42 50 26 60 8z"/><path d="M112 60c-18 10-34 10-46 0 12-10 28-10 46 0z" opacity=".8"/><path d="M60 112c-10-18-10-34 0-46 10 12 10 28 0 46z" opacity=".9"/><path d="M8 60c18-10 34-10 46 0-12 10-28 10-46 0z" opacity=".7"/></g>
+    <g id="sk-blossom">
+      <g fill="#e39ba7">
+        <ellipse cx="0" cy="-9" rx="4.8" ry="8.2" opacity=".88"/>
+        <ellipse cx="0" cy="-9" rx="4.8" ry="8.2" transform="rotate(72)" opacity=".82"/>
+        <ellipse cx="0" cy="-9" rx="4.8" ry="8.2" transform="rotate(144)" opacity=".88"/>
+        <ellipse cx="0" cy="-9" rx="4.8" ry="8.2" transform="rotate(216)" opacity=".78"/>
+        <ellipse cx="0" cy="-9" rx="4.8" ry="8.2" transform="rotate(288)" opacity=".84"/>
+      </g>
+      <circle r="3.4" fill="#e6b86a"/>
+    </g>
   </defs>
-  <rect width="300" height="400" fill="url(#g)"/>
-  <use href="#p" fill="#eab3bb" transform="translate(-30 -26) rotate(-12 60 60)"/>
-  <use href="#p" fill="#e49aa6" transform="translate(196 290) scale(1.2) rotate(18 60 60)"/>
-  <circle cx="150" cy="190" r="105" fill="none" stroke="#c0727f" stroke-opacity=".35"/>
-  <text x="150" y="140" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="4" fill="#8b716c">THE WEDDING OF</text>
-  <text x="150" y="200" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', cursive" font-size="38" fill="#6d3f47">Rina &amp; Dimas</text>
-  <text x="150" y="236" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#4a3434">Minggu, 14 Februari 2027</text>
-  <rect x="95" y="300" width="110" height="30" rx="15" fill="#c0727f"/>
-  <text x="150" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#fff">Buka Undangan</text>
+  <rect width="300" height="400" fill="url(#sk-bg)"/>
+  <!-- Arched Rose-Gold Frame -->
+  <path d="M22 380 V142 C22 68 78 22 150 22 C222 22 278 68 278 142 V380 Z" fill="#ffffff" fill-opacity=".46" stroke="#9f4656" stroke-opacity=".32" stroke-width="1.4"/>
+  <path d="M29 373 V144 C29 76 82 30 150 30 C218 30 271 76 271 144 V373 Z" fill="none" stroke="#c99d66" stroke-opacity=".35" stroke-width=".8"/>
+  <!-- Top-left Blossom Bough -->
+  <path d="M12 18 Q44 52 84 82" fill="none" stroke="#9e6d68" stroke-opacity=".5" stroke-width="1.1"/>
+  <use href="#sk-blossom" transform="translate(46 46) scale(1.1)"/>
+  <use href="#sk-blossom" transform="translate(80 74) scale(.78)"/>
+  <!-- Bottom-right Blossom Bough -->
+  <path d="M288 386 Q254 348 214 316" fill="none" stroke="#9e6d68" stroke-opacity=".5" stroke-width="1.1"/>
+  <use href="#sk-blossom" transform="translate(254 352) scale(1.18)"/>
+  <use href="#sk-blossom" transform="translate(222 322) scale(.82)"/>
+  <!-- Typography -->
+  <text x="150" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="600" letter-spacing="3" fill="#9f4656">THE WEDDING OF</text>
+  <text x="150" y="176" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="33" fill="#5d3039">Rina</text>
+  <text x="150" y="200" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#c99d66">&amp;</text>
+  <text x="150" y="234" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="33" fill="#5d3039">Dimas</text>
+  <text x="150" y="266" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" letter-spacing="1.4" fill="#765c57">Minggu, 14 Februari 2027</text>
+  <rect x="84" y="308" width="132" height="32" rx="16" fill="#9f4656"/>
+  <text x="150" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#ffffff">Buka Undangan</text>
 </svg>

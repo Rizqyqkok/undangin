@@ -1,4 +1,4 @@
-@props(['inv', 'class' => ''])
+@props(['inv', 'class' => '', 'heading' => 'Bismillah'])
 @php
     $showParents = $inv->sectionEnabled('parents');
     $people = ['groom' => 'Putra', 'bride' => 'Putri'];
@@ -9,7 +9,7 @@
 @if ($inv->sectionEnabled('couple'))
     <section id="couple" class="inv-section {{ $class }}">
         @if ($inv->isWedding())
-            <h2 class="inv-script" data-animate="fade-up">Bismillah</h2>
+            <h2 class="inv-script" data-animate="fade-up">{{ $heading }}</h2>
             <p class="inv-sub" data-animate="fade-up">Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
             @foreach ($people as $role => $childLabel)
                 @php $photo = $inv->mediaUrl($inv->d("couple.$role.photo"), 'thumb'); @endphp

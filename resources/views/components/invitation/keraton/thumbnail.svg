@@ -1,16 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
   <defs>
-    <radialGradient id="g" cx="50%" cy="40%" r="90%"><stop offset="0" stop-color="#1d4a31"/><stop offset=".6" stop-color="#12301f"/><stop offset="1" stop-color="#0b1f17"/></radialGradient>
-    <g id="k" fill="none" stroke="#d4af37" stroke-width="1.4"><ellipse cx="50" cy="22" rx="12" ry="20"/><ellipse cx="50" cy="78" rx="12" ry="20"/><ellipse cx="22" cy="50" rx="20" ry="12"/><ellipse cx="78" cy="50" rx="20" ry="12"/><circle cx="50" cy="50" r="5"/></g>
+    <radialGradient id="kr-bg" cx="50%" cy="34%" r="82%">
+      <stop offset="0%" stop-color="#1f5138"/>
+      <stop offset="58%" stop-color="#102b1d"/>
+      <stop offset="100%" stop-color="#07170f"/>
+    </radialGradient>
+    <linearGradient id="kr-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a87e26"/>
+      <stop offset="35%" stop-color="#f7e29c"/>
+      <stop offset="55%" stop-color="#fff5cf"/>
+      <stop offset="100%" stop-color="#9e7420"/>
+    </linearGradient>
+    <g id="kr-kw" fill="none" stroke="#d8b352" stroke-width="1">
+      <ellipse cx="0" cy="-16" rx="7" ry="12"/>
+      <ellipse cx="0" cy="16" rx="7" ry="12"/>
+      <ellipse cx="-16" cy="0" rx="12" ry="7"/>
+      <ellipse cx="16" cy="0" rx="12" ry="7"/>
+      <circle r="3" fill="#d8b352"/>
+    </g>
   </defs>
-  <rect width="300" height="400" fill="url(#g)"/>
-  <use href="#k" opacity=".3" transform="translate(-50 30) scale(1.4)"/>
-  <use href="#k" opacity=".3" transform="translate(210 260) scale(1.4)"/>
-  <g transform="translate(118 60) scale(.55)" stroke="#d4af37" fill="none" stroke-width="3"><path d="M60 4 112 120c-14 22-38 36-52 36S22 142 8 120z"/><path d="M60 40v100M40 90h40M46 70h28"/></g>
-  <text x="150" y="175" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="4" fill="#d4af37">PAWIWAHAN</text>
-  <text x="150" y="222" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', cursive" font-size="36" fill="#e9cd73">Sekar &amp; Bagas</text>
-  <text x="150" y="256" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#f3ead2">Sabtu, 20 Maret 2027</text>
-  <rect x="95" y="310" width="110" height="30" rx="15" fill="#d4af37"/>
-  <text x="150" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#1b1405">Buka Undangan</text>
-  <rect x="0" y="394" width="300" height="6" fill="#d4af37"/>
+  <rect width="300" height="400" fill="url(#kr-bg)"/>
+  <use href="#kr-kw" transform="translate(24 58) scale(1.1)" opacity=".22"/>
+  <use href="#kr-kw" transform="translate(276 342) scale(1.1)" opacity=".22"/>
+  <!-- Pendopo Double Arch -->
+  <path d="M20 382 V124 C20 68 74 30 150 18 C226 30 280 68 280 124 V382 Z" fill="none" stroke="url(#kr-gold)" stroke-width="1.5" opacity=".82"/>
+  <path d="M28 374 V128 C28 76 80 40 150 28 C220 40 272 76 272 128 V374 Z" fill="none" stroke="#d8b352" stroke-width=".75" stroke-dasharray="2.5 4" opacity=".48"/>
+  <!-- Sculpted Gunungan -->
+  <g transform="translate(115 44) scale(.5)" fill="none" stroke="url(#kr-gold)" stroke-width="2">
+    <path d="M70 6 C92 48 122 92 128 134 C112 154 90 166 70 166 C50 166 28 154 12 134 C18 92 48 48 70 6 Z" fill="#d8b352" fill-opacity=".18"/>
+    <path d="M70 36 V148 M46 92 Q70 76 94 92 M40 116 Q70 98 100 116"/>
+    <circle cx="70" cy="96" r="5" fill="#fae5a5"/>
+  </g>
+  <!-- Typography -->
+  <text x="150" y="146" text-anchor="middle" font-family="Georgia, serif" font-size="8.2" letter-spacing="3.2" fill="#fae5a5">PAWIWAHAN AGENG</text>
+  <text x="150" y="196" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="33" fill="url(#kr-gold)">Sekar</text>
+  <text x="150" y="218" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="15" fill="#d8b352">&amp;</text>
+  <text x="150" y="250" text-anchor="middle" font-family="'Segoe Script', 'Brush Script MT', Georgia, serif" font-size="33" fill="url(#kr-gold)">Bagas</text>
+  <text x="150" y="278" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" letter-spacing="1.6" fill="#cabd97">Sabtu, 20 Maret 2027</text>
+  <rect x="80" y="312" width="140" height="32" rx="16" fill="url(#kr-gold)"/>
+  <text x="150" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#171204">BUKA UNDANGAN</text>
 </svg>

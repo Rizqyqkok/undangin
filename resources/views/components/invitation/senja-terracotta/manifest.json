@@ -1,0 +1,37 @@
+{
+  "name": "Senja Terracotta",
+  "category": "Botanical",
+  "description": "Hangatnya warna tanah liat terracotta dan pasir senja dengan siluet matahari terbenam serta rumput pampas bergaya boho modern.",
+  "is_premium": false,
+  "sort": 7,
+  "fonts": "Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Sacramento&family=DM+Sans:wght@400;500;600",
+  "schema": { "extends": "base" },
+  "sample_data": {
+    "type": "wedding",
+    "couple": {
+      "order": "groom_first",
+      "groom": { "name": "Bima Sakti Nugroho, S.Ds.", "nickname": "Bima", "instagram": "bimasakti.ds" },
+      "bride": { "name": "Kirana Putri Maharani, S.I.Kom.", "nickname": "Kirana", "instagram": "kiranaputri" }
+    },
+    "parents": {
+      "groom": { "father": "Slamet Nugroho", "mother": "Endang Lestari", "child_order": "Putra bungsu" },
+      "bride": { "father": "Wahyu Pratama", "mother": "Rini Handayani", "child_order": "Putri pertama" }
+    },
+    "quote": {
+      "text": "Seperti senja yang selalu kembali memeluk cakrawala, demikianlah hati kami berlabuh dalam satu rumah.",
+      "source": "Bima & Kirana"
+    },
+    "events": [
+      { "type": "akad", "name": "Akad Nikah", "date": "2027-08-14", "time_start": "15:30", "time_end": "17:00", "timezone": "WIB", "venue": "Pendopo Plataran Cilandak", "address": "Jl. Durian No. 16, Cilandak, Jakarta Selatan", "map_url": "https://maps.google.com/?q=Plataran+Cilandak" },
+      { "type": "resepsi", "name": "Sunset Garden Party", "date": "2027-08-14", "time_start": "18:00", "time_end": "21:00", "timezone": "WIB", "venue": "Taman Plataran Cilandak", "address": "Jl. Durian No. 16, Cilandak, Jakarta Selatan", "map_url": "https://maps.google.com/?q=Plataran+Cilandak" }
+    ],
+    "envelope": {
+      "accounts": [
+        { "bank": "BCA", "number": "2710884321", "holder": "Bima Sakti Nugroho" },
+        { "bank": "Mandiri", "number": "1300056789012", "holder": "Kirana Putri Maharani" }
+      ],
+      "address": "Jl. Kemang Selatan VIII No. 19, Jakarta Selatan"
+    },
+    "sections": { "quote": true, "couple": true, "parents": true, "countdown": true, "events": true, "gallery": true, "rsvp": true, "wishes": true, "envelope": true, "music": true }
+  }
+}
