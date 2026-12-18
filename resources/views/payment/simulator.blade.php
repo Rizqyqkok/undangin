@@ -1,5 +1,5 @@
 <x-app-layout>
-    <div class="mx-auto max-w-lg px-4 py-12" x-data="{
+    <div class="mx-auto max-w-lg px-4 py-10 sm:py-14" x-data="{
         busy: false,
         log: [],
         async send(payload) {
@@ -18,33 +18,33 @@
             setTimeout(() => window.location = @js(route('orders.show', $order)), 700);
         },
     }">
-        <div class="overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-stone-200">
-            <div class="bg-[#002855] px-6 py-4 text-white">
-                <p class="text-xs uppercase tracking-widest opacity-70">Midtrans Snap · Simulator lokal</p>
-                <p class="mt-1 text-2xl font-bold">{{ $order->formattedTotal() }}</p>
-                <p class="text-xs opacity-70">Order {{ $order->number }} · Paket {{ $order->plan->name }}</p>
+        <div class="card-atelier overflow-hidden">
+            <div class="bg-ink px-6 py-5 text-paper">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-foil">Midtrans Snap · Simulator lokal</p>
+                <p class="mt-1.5 font-serif text-3xl font-semibold tabular-nums">{{ $order->formattedTotal() }}</p>
+                <p class="mt-0.5 text-xs text-paper/70">Order {{ $order->number }} &middot; Paket {{ $order->plan->name }}</p>
             </div>
             <div class="space-y-3 p-6">
-                <p class="rounded-lg bg-amber-50 p-3 text-xs text-amber-900">
-                    Mode simulator aktif (<code>MIDTRANS_SIMULATOR=true</code>, non-production). Tombol di bawah mengirim notifikasi berformat Midtrans
-                    yang ditandatangani <code>SHA512(order_id+status_code+gross_amount+server_key)</code> ke <code>/webhooks/midtrans</code>.
+                <p class="rounded-xl bg-gold-soft p-3 text-xs leading-relaxed text-ink ring-1 ring-gold/30">
+                    Mode simulator aktif (<code>MIDTRANS_SIMULATOR=true</code>, non-production). Tombol di bawah mengirim webhook bertanda tangan
+                    <code>SHA512</code> ke <code>/webhooks/midtrans</code>.
                 </p>
                 @foreach ($scenarios as $key => $s)
                     <button type="button" :disabled="busy" @click="run([@js($s['pending']), @js($s['success'])])"
-                            class="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left font-semibold ring-1 ring-stone-200 hover:bg-stone-50 disabled:opacity-50"
+                            class="flex min-h-[48px] w-full items-center justify-between rounded-xl bg-paper px-4 py-3 text-left text-sm font-semibold text-ink ring-1 ring-ink/10 transition hover:bg-linen disabled:opacity-50"
                             data-scenario="{{ $key }}">
                         <span>Bayar dengan {{ $s['label'] }}</span><span class="text-xs text-emerald-700">berhasil &rarr;</span>
                     </button>
                 @endforeach
                 <div class="grid grid-cols-2 gap-3 pt-2">
-                    <button type="button" :disabled="busy" @click="run([@js($failure)])" class="rounded-xl px-4 py-2 text-sm font-semibold text-red-700 ring-1 ring-red-200 hover:bg-red-50">Simulasikan gagal</button>
-                    <button type="button" :disabled="busy" @click="run([@js($expire)])" class="rounded-xl px-4 py-2 text-sm font-semibold text-stone-700 ring-1 ring-stone-200 hover:bg-stone-50">Simulasikan kedaluwarsa</button>
+                    <button type="button" :disabled="busy" @click="run([@js($failure)])" class="min-h-[42px] rounded-full px-4 text-xs font-semibold text-red-700 ring-1 ring-red-200 hover:bg-red-50">Simulasikan gagal</button>
+                    <button type="button" :disabled="busy" @click="run([@js($expire)])" class="min-h-[42px] rounded-full px-4 text-xs font-semibold text-taupe ring-1 ring-ink/15 hover:bg-paper">Simulasikan kedaluwarsa</button>
                 </div>
-                <ul class="space-y-1 font-mono text-xs text-stone-600" aria-live="polite">
+                <ul class="space-y-1 font-mono text-xs text-taupe" aria-live="polite">
                     <template x-for="line in log"><li x-text="line"></li></template>
                 </ul>
             </div>
         </div>
-        <p class="mt-4 text-center text-sm"><a href="{{ route('orders.show', $order) }}" class="text-stone-500 hover:text-stone-800">Batal &amp; kembali</a></p>
+        <p class="mt-5 text-center text-sm"><a href="{{ route('orders.show', $order) }}" class="text-taupe hover:text-ink">&larr; Batal &amp; kembali</a></p>
     </div>
 </x-app-layout>

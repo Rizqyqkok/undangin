@@ -29,7 +29,13 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('Undangin Admin')
-            ->colors(['primary' => Color::Rose])
+            ->favicon(asset('favicon.svg'))
+            ->font('Plus Jakarta Sans')
+            ->colors([
+                'primary' => Color::hex('#7C2232'),
+                'gray' => Color::Stone,
+                'amber' => Color::hex('#B48D48'),
+            ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([Pages\Dashboard::class])

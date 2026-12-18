@@ -1,3 +1,65 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-paper font-sans text-ink antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    a, button, input, select, textarea {
+        touch-action: manipulation;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .card-atelier {
+        @apply rounded-2xl bg-white ring-1 ring-ink/[0.08] shadow-[0_1px_2px_rgba(28,23,20,0.04)];
+    }
+
+    .btn-ink {
+        @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition duration-150 hover:bg-ink-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-45;
+    }
+
+    .btn-wine {
+        @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-wine px-5 py-2.5 text-sm font-semibold text-white transition duration-150 hover:bg-wine-dark active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-45;
+    }
+
+    .btn-outline {
+        @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink ring-1 ring-ink/15 transition duration-150 hover:bg-linen/70 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-45;
+    }
+
+    .input-atelier {
+        @apply block min-h-[44px] w-full rounded-xl border-ink/15 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-taupe-light shadow-none transition focus:border-wine focus:ring-1 focus:ring-wine sm:min-h-[40px] sm:py-2 sm:text-sm;
+    }
+
+    select.input-atelier {
+        appearance: none;
+        -webkit-appearance: none;
+        padding-right: 2.25rem;
+    }
+
+    .badge-premium {
+        @apply inline-flex items-center gap-1 rounded-full border border-gold/45 bg-ink/90 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-gold-foil;
+    }
+}
+
+@layer utilities {
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+}

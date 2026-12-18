@@ -28,6 +28,11 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        $intended = (string) $request->session()->get('url.intended', '');
+        if ($intended !== '' && ! $request->user()?->isAdmin() && str_contains($intended, '/admin')) {
+            $request->session()->forget('url.intended');
+        }
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 

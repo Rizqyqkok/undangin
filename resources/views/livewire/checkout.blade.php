@@ -8,7 +8,7 @@
         @endpush
     @endif
 
-    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:px-8"
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_370px] lg:px-8"
          x-data
          @snap-pay.window="
             const { token, orderUrl } = $event.detail;
@@ -22,48 +22,61 @@
          ">
         <div>
             @if ($invitation->hasActivePlan())
-                <div class="mb-6 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-900 ring-1 ring-emerald-200">
+                <div class="mb-6 rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-900 ring-1 ring-emerald-200">
                     Paket <strong>{{ $invitation->plan->name }}</strong> aktif hingga {{ $invitation->active_until->translatedFormat('d F Y') }}. Pembelian baru akan memperpanjang masa aktif.
                 </div>
             @endif
 
-            <h2 class="text-lg font-semibold">Pilih paket</h2>
+            <h2 class="font-serif text-2xl font-medium text-ink">Pilih paket</h2>
             <div class="mt-4 grid gap-4 sm:grid-cols-2">
                 @foreach ($plans as $p)
-                    <button type="button" wire:click="selectPlan('{{ $p->slug }}')" wire:key="plan-{{ $p->slug }}" aria-pressed="{{ $planSlug === $p->slug ? 'true' : 'false' }}"
-                            @class(['rounded-2xl bg-white p-5 text-left shadow-sm ring-2 transition', 'ring-rose-500' => $planSlug === $p->slug, 'ring-stone-200 hover:ring-stone-300' => $planSlug !== $p->slug])>
-                        <div class="flex items-center justify-between">
-                            <span class="text-lg font-bold">{{ $p->name }}</span>
-                            @if ($planSlug === $p->slug)<span class="rounded-full bg-rose-600 px-2 py-0.5 text-xs font-semibold text-white">Dipilih</span>@endif
+                    @php $selected = $planSlug === $p->slug; @endphp
+                    <button type="button" wire:click="selectPlan('{{ $p->slug }}')" wire:key="plan-{{ $p->slug }}" aria-pressed="{{ $selected ? 'true' : 'false' }}"
+                            @class([
+                                'flex flex-col rounded-2xl bg-white p-5 text-left transition sm:p-6',
+                                'ring-2 ring-wine shadow-sm' => $selected,
+                                'ring-1 ring-ink/10 hover:ring-ink/25' => ! $selected,
+                            ])>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-serif text-2xl font-semibold text-ink">{{ $p->name }}</span>
+                            @if ($selected)
+                                <span class="rounded-full bg-wine px-2.5 py-0.5 text-[11px] font-semibold text-white">Dipilih</span>
+                            @elseif ($p->feature('premium_templates'))
+                                <span class="badge-premium !text-[10px]">Terlengkap</span>
+                            @endif
                         </div>
-                        <p class="text-sm text-stone-500">{{ $p->tagline }}</p>
-                        <p class="mt-3 text-2xl font-extrabold">{{ $p->formattedPrice() }}</p>
-                        <p class="text-xs text-stone-500">aktif {{ $p->duration_days }} hari</p>
-                        <ul class="mt-4 space-y-1.5 text-sm">
+                        <p class="mt-1 text-xs text-taupe">{{ $p->tagline }}</p>
+                        <div class="mt-4 flex items-baseline gap-1.5">
+                            <span class="font-serif text-3xl font-semibold tabular-nums text-ink">{{ $p->formattedPrice() }}</span>
+                            <span class="text-xs text-taupe-light">/ {{ $p->duration_days }} hari</span>
+                        </div>
+                        <ul class="mt-5 space-y-2 border-t border-ink/[0.07] pt-4 text-sm text-ink-soft">
                             <li>&#10003; Maks. {{ number_format($p->feature('max_guests')) }} tamu</li>
                             <li>&#10003; Maks. {{ $p->feature('max_photos') }} foto galeri</li>
-                            <li>{!! $p->feature('music') ? '&#10003;' : '<span class="text-stone-400">&#10007;</span>' !!} Musik latar</li>
-                            <li>{!! $p->feature('envelope') ? '&#10003;' : '<span class="text-stone-400">&#10007;</span>' !!} Amplop digital</li>
-                            <li>{!! $p->feature('premium_templates') ? '&#10003;' : '<span class="text-stone-400">&#10007;</span>' !!} Template premium</li>
-                            <li>{!! $p->feature('remove_branding') ? '&#10003;' : '<span class="text-stone-400">&#10007;</span>' !!} Tanpa branding</li>
+                            <li @class(['text-taupe-light' => ! $p->feature('music')])>{{ $p->feature('music') ? '✓' : '—' }} Musik latar</li>
+                            <li @class(['text-taupe-light' => ! $p->feature('envelope')])>{{ $p->feature('envelope') ? '✓' : '—' }} Amplop digital</li>
+                            <li @class(['text-taupe-light' => ! $p->feature('premium_templates')])>{{ $p->feature('premium_templates') ? '✓' : '—' }} Template premium</li>
+                            <li @class(['text-taupe-light' => ! $p->feature('remove_branding')])>{{ $p->feature('remove_branding') ? '✓' : '—' }} Tanpa branding</li>
                         </ul>
                     </button>
                 @endforeach
             </div>
 
             @if ($orders->isNotEmpty())
-                <h2 class="mt-10 text-lg font-semibold">Riwayat transaksi</h2>
-                <div class="mt-3 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-stone-200">
+                <h2 class="mt-10 font-serif text-2xl font-medium text-ink">Riwayat transaksi</h2>
+                <div class="card-atelier mt-3 overflow-x-auto">
                     <table class="min-w-full text-sm">
-                        <thead class="bg-stone-50 text-left text-xs uppercase text-stone-500"><tr><th class="px-4 py-2">No. order</th><th class="px-4 py-2">Paket</th><th class="px-4 py-2">Total</th><th class="px-4 py-2">Status</th><th></th></tr></thead>
-                        <tbody class="divide-y divide-stone-100">
+                        <thead class="bg-paper text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-taupe">
+                            <tr><th class="px-4 py-3">No. order</th><th class="px-4 py-3">Paket</th><th class="px-4 py-3">Total</th><th class="px-4 py-3">Status</th><th></th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-ink/[0.06]">
                             @foreach ($orders as $o)
                                 <tr wire:key="o-{{ $o->id }}">
-                                    <td class="px-4 py-2 font-mono text-xs">{{ $o->number }}</td>
-                                    <td class="px-4 py-2">{{ $o->plan->name }}</td>
-                                    <td class="px-4 py-2">{{ $o->formattedTotal() }}</td>
-                                    <td class="px-4 py-2"><span @class(['rounded-full px-2 py-0.5 text-xs font-semibold', 'bg-emerald-100 text-emerald-800' => $o->isPaid(), 'bg-amber-100 text-amber-800' => $o->isPending(), 'bg-stone-100 text-stone-600' => ! $o->isPaid() && ! $o->isPending()])>{{ $o->statusLabel() }}</span></td>
-                                    <td class="px-4 py-2 text-right"><a href="{{ route('orders.show', $o) }}" class="text-xs font-semibold text-rose-700 hover:underline">Detail</a></td>
+                                    <td class="px-4 py-3 font-mono text-xs text-ink">{{ $o->number }}</td>
+                                    <td class="px-4 py-3">{{ $o->plan->name }}</td>
+                                    <td class="px-4 py-3 tabular-nums font-medium">{{ $o->formattedTotal() }}</td>
+                                    <td class="px-4 py-3"><span @class(['rounded-full px-2.5 py-0.5 text-[11px] font-semibold', 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200' => $o->isPaid(), 'bg-amber-50 text-amber-800 ring-1 ring-amber-200' => $o->isPending(), 'bg-linen text-taupe' => ! $o->isPaid() && ! $o->isPending()])>{{ $o->statusLabel() }}</span></td>
+                                    <td class="px-4 py-3 text-right"><a href="{{ route('orders.show', $o) }}" class="text-xs font-semibold text-wine hover:underline">Detail</a></td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -73,55 +86,53 @@
         </div>
 
         <aside class="space-y-4 lg:sticky lg:top-20 lg:self-start">
-            <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200">
-                <h2 class="font-semibold">Ringkasan</h2>
+            <div class="card-atelier p-5 sm:p-6">
+                <h2 class="font-serif text-2xl font-medium text-ink">Ringkasan</h2>
                 @if ($plan)
-                    <dl class="mt-4 space-y-2 text-sm">
-                        <div class="flex justify-between"><dt>Paket {{ $plan->name }}</dt><dd>{{ $idr($plan->price) }}</dd></div>
+                    <dl class="mt-4 space-y-2.5 text-sm">
+                        <div class="flex justify-between text-ink-soft"><dt>Paket {{ $plan->name }}</dt><dd class="tabular-nums">{{ $idr($plan->price) }}</dd></div>
                         @if ($discount)
-                            <div class="flex justify-between text-emerald-700"><dt>Voucher {{ $appliedVoucher['code'] }}</dt><dd>&minus;{{ $idr($discount) }}</dd></div>
+                            <div class="flex justify-between text-emerald-700"><dt>Voucher {{ $appliedVoucher['code'] }}</dt><dd class="tabular-nums">&minus;{{ $idr($discount) }}</dd></div>
                         @endif
-                        <div class="flex justify-between border-t border-stone-100 pt-2 text-base font-bold"><dt>Total</dt><dd>{{ $idr($plan->price - $discount) }}</dd></div>
+                        <div class="flex justify-between border-t border-ink/[0.08] pt-3 text-base font-bold text-ink"><dt>Total</dt><dd class="tabular-nums">{{ $idr($plan->price - $discount) }}</dd></div>
                     </dl>
 
-                    <form wire:submit="applyVoucher" class="mt-4">
-                        <label for="voucher" class="mb-1 block text-sm font-medium">Kode voucher</label>
+                    <form wire:submit="applyVoucher" class="mt-5">
+                        <label for="voucher" class="mb-1.5 block text-xs font-semibold tracking-wide text-ink-soft">Kode voucher</label>
                         <div class="flex gap-2">
-                            <input id="voucher" wire:model="voucherCode" class="min-w-0 flex-1 rounded-lg border-stone-300 text-sm uppercase" placeholder="HEMAT20" maxlength="40" autocomplete="off">
+                            <input id="voucher" wire:model="voucherCode" class="input-atelier flex-1 uppercase" placeholder="HEMAT20" maxlength="40" autocomplete="off">
                             @if ($appliedVoucher)
-                                <button type="button" wire:click="removeVoucher" class="rounded-lg px-3 text-sm ring-1 ring-stone-200">Hapus</button>
+                                <button type="button" wire:click="removeVoucher" class="btn-outline !min-h-[40px] !px-4 !text-xs">Hapus</button>
                             @else
-                                <button class="rounded-lg bg-stone-900 px-3 text-sm font-semibold text-white">Pakai</button>
+                                <button class="btn-ink !min-h-[40px] !px-4 !text-xs">Pakai</button>
                             @endif
                         </div>
-                        @error('voucherCode') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
-                        @if ($appliedVoucher) <p class="mt-1 text-xs text-emerald-700">Voucher diterapkan.</p> @endif
+                        @error('voucherCode') <p class="mt-1.5 text-xs text-red-700">{{ $message }}</p> @enderror
+                        @if ($appliedVoucher) <p class="mt-1.5 text-xs font-medium text-emerald-700">Voucher berhasil diterapkan.</p> @endif
                     </form>
 
                     @if ($conflicts)
-                        <ul class="mt-4 space-y-1 rounded-lg bg-amber-50 p-3 text-xs text-amber-900">
+                        <ul class="mt-4 space-y-1 rounded-xl bg-gold-soft p-3 text-xs text-ink ring-1 ring-gold/30">
                             @foreach ($conflicts as $c)<li>&bull; {{ $c }}</li>@endforeach
                         </ul>
                     @endif
                     @error('plan')
-                        <p class="mt-3 rounded-lg bg-red-50 p-3 text-xs text-red-700">{{ $message }}</p>
+                        <p class="mt-3 rounded-xl bg-red-50 p-3 text-xs text-red-700 ring-1 ring-red-200">{{ $message }}</p>
                     @enderror
 
                     @if ($conflicts)
-                        <button wire:key="pay-blocked" type="button" disabled
-                                class="mt-5 w-full cursor-not-allowed rounded-xl bg-rose-600 px-4 py-3 font-semibold text-white opacity-50 shadow">
+                        <button wire:key="pay-blocked" type="button" disabled class="btn-wine mt-5 w-full">
                             Bayar {{ $idr($plan->price - $discount) }}
                         </button>
                     @else
-                        <button wire:key="pay-ready" type="button" wire:click="pay" wire:loading.attr="disabled" wire:target="pay"
-                                class="mt-5 w-full rounded-xl bg-rose-600 px-4 py-3 font-semibold text-white shadow hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50">
+                        <button wire:key="pay-ready" type="button" wire:click="pay" wire:loading.attr="disabled" wire:target="pay" class="btn-wine mt-5 w-full">
                             <span wire:loading.remove wire:target="pay">Bayar {{ $idr($plan->price - $discount) }}</span>
                             <span wire:loading wire:target="pay">Memproses…</span>
                         </button>
                     @endif
-                    <p class="mt-3 text-center text-xs text-stone-500">QRIS &middot; Virtual Account &middot; GoPay / ShopeePay &mdash; via Midtrans{{ $gateway->usesSimulator() ? ' (simulator lokal)' : ' Sandbox' }}</p>
+                    <p class="mt-3 text-center text-[11px] leading-relaxed text-taupe-light">QRIS &middot; Virtual Account &middot; GoPay / ShopeePay &mdash; via Midtrans{{ $gateway->usesSimulator() ? ' (simulator lokal)' : ' Sandbox' }}</p>
                 @else
-                    <p class="mt-3 text-sm text-stone-500">Pilih paket.</p>
+                    <p class="mt-3 text-sm text-taupe">Pilih paket di sebelah kiri.</p>
                 @endif
             </div>
         </aside>

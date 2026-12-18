@@ -3,90 +3,100 @@
     $mediaThumb = fn (?string $id) => $id ? $media->firstWhere('id', $id) : null;
     $steps = \App\Livewire\InvitationEditor::STEPS;
 @endphp
-<div>
+<div x-data="{ mobilePreview: false }" @keydown.escape.window="mobilePreview = false">
     <x-invitation-tabs :invitation="$invitation" active="edit" />
 
-    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:px-8">
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 pb-28 pt-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_396px] lg:px-8 lg:pb-12 lg:pt-6">
         {{-- ============================== FORM ============================== --}}
         <div class="min-w-0">
-            {{-- stepper --}}
-            <ol class="flex gap-1 overflow-x-auto rounded-xl bg-white p-1 text-sm shadow-sm ring-1 ring-stone-200" aria-label="Langkah editor">
+            {{-- Horizontal swipeable stepper --}}
+            <ol class="no-scrollbar flex gap-1.5 overflow-x-auto rounded-2xl bg-white p-1.5 text-xs ring-1 ring-ink/[0.08]" aria-label="Langkah editor">
                 @foreach ($steps as $n => $label)
-                    <li class="flex-1">
+                    <li class="flex-none lg:flex-1">
                         <button type="button" wire:click="goTo({{ $n }})" @if ($step === $n) aria-current="step" @endif
-                                @class(['w-full whitespace-nowrap rounded-lg px-3 py-2 font-medium transition', 'bg-rose-600 text-white shadow' => $step === $n, 'text-stone-600 hover:bg-stone-100' => $step !== $n])>
-                            <span class="mr-1 text-xs opacity-70">{{ $n }}</span>{{ $label }}
+                                @class([
+                                    'flex min-h-[38px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 font-semibold transition',
+                                    'bg-ink text-paper' => $step === $n,
+                                    'text-taupe hover:bg-paper hover:text-ink' => $step !== $n,
+                                ])>
+                            <span @class(['text-[11px] tabular-nums', 'text-gold-foil' => $step === $n, 'text-taupe-light' => $step !== $n])>{{ $n }}</span>
+                            <span>{{ $label }}</span>
                         </button>
                     </li>
                 @endforeach
             </ol>
 
-            {{-- autosave status --}}
-            <div class="mt-3 flex items-center justify-between text-xs" aria-live="polite">
-                <span class="text-stone-500">
-                    <span wire:loading.delay wire:target="data,save" class="text-amber-600">Menyimpan…</span>
+            {{-- Autosave status --}}
+            <div class="mt-3 flex items-center justify-between px-1 text-xs" aria-live="polite">
+                <span class="text-taupe">
+                    <span wire:loading.delay wire:target="data,save" class="font-medium text-amber-700">Menyimpan perubahan…</span>
                     <span wire:loading.remove wire:target="data,save">
                         @if ($dirtyInvalid)
-                            <span class="font-medium text-red-600">Belum tersimpan — periksa isian yang ditandai merah.</span>
+                            <span class="font-semibold text-red-700">Belum tersimpan — periksa isian bertanda merah.</span>
                         @elseif ($savedAt)
-                            <span class="text-emerald-700">&#10003; Tersimpan otomatis {{ $savedAt }}</span> &middot; status draf
+                            <span class="font-medium text-emerald-700">&#10003; Tersimpan {{ $savedAt }}</span> &middot; draf
                         @else
-                            Perubahan disimpan otomatis.
+                            Semua perubahan tersimpan otomatis.
                         @endif
                     </span>
                 </span>
-                <span class="text-stone-400">Langkah {{ $step }} / {{ count($steps) }}</span>
+                <span class="tabular-nums text-taupe-light">{{ $step }} / {{ count($steps) }}</span>
             </div>
 
-            <div class="mt-3 space-y-6 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:p-6"
+            <div class="card-atelier mt-3 space-y-6 p-4 sm:p-6"
                  @input.debounce.700ms="if (['INPUT','TEXTAREA'].includes($event.target.tagName) && !['file','radio','checkbox'].includes($event.target.type)) $wire.save()"
                  @change="if (['date','time'].includes($event.target.type)) $wire.save()">
+
                 {{-- ---------------- STEP 1: couple / host ---------------- --}}
                 @if ($step === 1)
                     <div>
-                        <h2 class="text-lg font-semibold">Jenis acara</h2>
+                        <h2 class="font-serif text-2xl font-medium text-ink">Jenis acara</h2>
                         <div class="mt-3 grid grid-cols-2 gap-3">
                             @foreach (['wedding' => ['Pernikahan', 'Mempelai pria & wanita'], 'event' => ['Acara lain', 'Ulang tahun, syukuran, aqiqah…']] as $value => [$t, $d])
-                                <label @class(['cursor-pointer rounded-xl p-4 ring-2 transition', 'ring-rose-500 bg-rose-50' => ($data['type'] ?? '') === $value, 'ring-stone-200 hover:ring-stone-300' => ($data['type'] ?? '') !== $value])>
+                                <label @class([
+                                    'cursor-pointer rounded-2xl p-3.5 transition sm:p-4',
+                                    'bg-wine-soft ring-2 ring-wine' => ($data['type'] ?? '') === $value,
+                                    'bg-paper ring-1 ring-ink/10 hover:ring-ink/25' => ($data['type'] ?? '') !== $value,
+                                ])>
                                     <input type="radio" class="sr-only" wire:model.live="data.type" value="{{ $value }}">
-                                    <span class="block font-semibold">{{ $t }}</span>
-                                    <span class="text-xs text-stone-500">{{ $d }}</span>
+                                    <span class="block text-sm font-semibold text-ink">{{ $t }}</span>
+                                    <span class="mt-0.5 block text-xs text-taupe">{{ $d }}</span>
                                 </label>
                             @endforeach
                         </div>
                     </div>
 
                     @if ($isWedding)
-                        <div class="grid gap-6 md:grid-cols-2">
+                        <div class="grid gap-5 md:grid-cols-2">
                             @foreach (['groom' => ['Mempelai Pria', 'groomPhoto'], 'bride' => ['Mempelai Wanita', 'bridePhoto']] as $role => [$title, $uploadProp])
-                                <fieldset class="space-y-3 rounded-xl bg-stone-50 p-4">
-                                    <legend class="px-1 text-sm font-semibold text-rose-700">{{ $title }}</legend>
+                                <fieldset class="space-y-3.5 rounded-2xl bg-paper p-4 ring-1 ring-ink/[0.06]">
+                                    <legend class="px-1 text-xs font-semibold uppercase tracking-[0.16em] text-wine">{{ $title }}</legend>
                                     <x-field label="Nama lengkap & gelar" model="data.couple.{{ $role }}.name" maxlength="100" />
-                                    <x-field label="Nama panggilan" model="data.couple.{{ $role }}.nickname" maxlength="30" hint="Ditampilkan besar di sampul." />
+                                    <x-field label="Nama panggilan" model="data.couple.{{ $role }}.nickname" maxlength="30" hint="Ditampilkan besar di sampul undangan." />
                                     <x-field label="Instagram (opsional)" model="data.couple.{{ $role }}.instagram" placeholder="username" maxlength="40" />
                                     @php $photo = $mediaThumb($data['couple'][$role]['photo'] ?? null); @endphp
                                     <div>
-                                        <span class="mb-1 block text-sm font-medium text-stone-700">Foto (opsional)</span>
-                                        <div class="flex items-center gap-3">
+                                        <span class="mb-1.5 block text-xs font-semibold tracking-wide text-ink-soft">Foto (opsional)</span>
+                                        <div class="flex flex-wrap items-center gap-3">
                                             @if ($photo)
                                                 @if ($photo->isReady())
-                                                    <img src="{{ $photo->url('thumb') }}" alt="" class="h-16 w-14 rounded-lg object-cover">
+                                                    <img src="{{ $photo->url('thumb') }}" alt="" class="h-16 w-14 rounded-xl object-cover ring-1 ring-ink/10">
                                                 @else
-                                                    <span class="flex h-16 w-14 items-center justify-center rounded-lg bg-stone-200 text-[10px] text-stone-500">proses…</span>
+                                                    <span class="flex h-16 w-14 items-center justify-center rounded-xl bg-linen text-[10px] text-taupe">proses…</span>
                                                 @endif
-                                                <button type="button" wire:click="deleteMedia('{{ $photo->id }}')" class="text-xs text-red-600 hover:underline">Hapus</button>
+                                                <button type="button" wire:click="deleteMedia('{{ $photo->id }}')" class="text-xs font-semibold text-red-700 hover:underline">Hapus</button>
                                             @endif
-                                            <input type="file" wire:model="{{ $uploadProp }}" accept="image/jpeg,image/png,image/webp" class="text-xs file:mr-2 file:rounded-full file:border-0 file:bg-rose-100 file:px-3 file:py-1.5 file:text-rose-700">
+                                            <input type="file" wire:model="{{ $uploadProp }}" accept="image/jpeg,image/png,image/webp" class="w-full text-xs text-taupe file:mr-2.5 file:rounded-full file:border-0 file:bg-ink file:px-3.5 file:py-1.5 file:text-xs file:font-semibold file:text-paper">
                                         </div>
-                                        <div wire:loading wire:target="{{ $uploadProp }}" class="mt-1 text-xs text-amber-600">Mengunggah…</div>
-                                        @error($uploadProp) <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                                        <div wire:loading wire:target="{{ $uploadProp }}" class="mt-1 text-xs text-amber-700">Mengunggah…</div>
+                                        @error($uploadProp) <p class="mt-1 text-xs text-red-700">{{ $message }}</p> @enderror
                                     </div>
                                 </fieldset>
                             @endforeach
                         </div>
-                        <div>
-                            <span class="mb-1 block text-sm font-medium text-stone-700">Urutan nama</span>
-                            <select wire:model.live="data.couple.order" class="rounded-lg border-stone-300 text-sm">
+                        <div class="max-w-xs">
+                            <label class="mb-1.5 block text-xs font-semibold tracking-wide text-ink-soft">Urutan tampilan nama</label>
+                            <select wire:model.live="data.couple.order" class="input-atelier">
                                 <option value="groom_first">Pria &amp; Wanita</option>
                                 <option value="bride_first">Wanita &amp; Pria</option>
                             </select>
@@ -103,41 +113,44 @@
                 {{-- ---------------- STEP 2: parents ---------------- --}}
                 @if ($step === 2)
                     @if ($isWedding)
-                        <p class="text-sm text-stone-600">Nama orang tua ditampilkan di bawah nama mempelai. Kosongkan jika tidak ingin ditampilkan.</p>
-                        <div class="grid gap-6 md:grid-cols-2">
+                        <div>
+                            <h2 class="font-serif text-2xl font-medium text-ink">Nama orang tua</h2>
+                            <p class="mt-1 text-sm text-taupe">Ditampilkan di bawah nama mempelai. Kosongkan jika tidak perlu ditampilkan.</p>
+                        </div>
+                        <div class="grid gap-5 md:grid-cols-2">
                             @foreach (['groom' => ['Orang tua mempelai pria', 'Putra pertama'], 'bride' => ['Orang tua mempelai wanita', 'Putri kedua']] as $role => [$title, $ph])
-                                <fieldset class="space-y-3 rounded-xl bg-stone-50 p-4">
-                                    <legend class="px-1 text-sm font-semibold text-rose-700">{{ $title }}</legend>
-                                    <x-field label="Nama ayah" model="data.parents.{{ $role }}.father" maxlength="100" />
-                                    <x-field label="Nama ibu" model="data.parents.{{ $role }}.mother" maxlength="100" />
+                                <fieldset class="space-y-3.5 rounded-2xl bg-paper p-4 ring-1 ring-ink/[0.06]">
+                                    <legend class="px-1 text-xs font-semibold uppercase tracking-[0.16em] text-wine">{{ $title }}</legend>
+                                    <x-field label="Nama ayah (tanpa 'Bapak')" model="data.parents.{{ $role }}.father" maxlength="100" />
+                                    <x-field label="Nama ibu (tanpa 'Ibu')" model="data.parents.{{ $role }}.mother" maxlength="100" />
                                     <x-field label="Keterangan anak" model="data.parents.{{ $role }}.child_order" placeholder="{{ $ph }}" maxlength="40" />
                                 </fieldset>
                             @endforeach
                         </div>
                     @else
-                        <p class="rounded-lg bg-stone-50 p-4 text-sm text-stone-600">Langkah ini khusus undangan pernikahan. Lanjutkan ke langkah berikutnya.</p>
+                        <p class="rounded-2xl bg-paper p-5 text-sm text-taupe ring-1 ring-ink/[0.06]">Langkah ini khusus undangan pernikahan. Lanjutkan ke langkah berikutnya.</p>
                     @endif
                 @endif
 
                 {{-- ---------------- STEP 3: events ---------------- --}}
                 @if ($step === 3)
-                    <div class="flex items-center justify-between">
-                        <h2 class="text-lg font-semibold">Rangkaian acara</h2>
-                        <button type="button" wire:click="addEvent" class="rounded-lg bg-stone-900 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-40" @disabled(count($data['events']) >= 5)>+ Tambah acara</button>
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h2 class="font-serif text-2xl font-medium text-ink">Rangkaian acara</h2>
+                        <button type="button" wire:click="addEvent" class="btn-ink !min-h-[38px] !px-4 !py-1.5 !text-xs" @disabled(count($data['events']) >= 5)>+ Tambah acara</button>
                     </div>
-                    @error('data.events') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
+                    @error('data.events') <p class="text-sm text-red-700">{{ $message }}</p> @enderror
                     @foreach ($data['events'] as $i => $event)
-                        <fieldset wire:key="event-{{ $i }}" class="space-y-3 rounded-xl bg-stone-50 p-4">
+                        <fieldset wire:key="event-{{ $i }}" class="space-y-3.5 rounded-2xl bg-paper p-4 ring-1 ring-ink/[0.06]">
                             <div class="flex items-center justify-between">
-                                <legend class="text-sm font-semibold text-rose-700">Acara {{ $i + 1 }}</legend>
+                                <legend class="text-xs font-semibold uppercase tracking-[0.16em] text-wine">Acara {{ $i + 1 }}</legend>
                                 @if (count($data['events']) > 1)
-                                    <button type="button" wire:click="removeEvent({{ $i }})" wire:confirm="Hapus acara ini?" class="text-xs text-red-600 hover:underline">Hapus</button>
+                                    <button type="button" wire:click="removeEvent({{ $i }})" wire:confirm="Hapus acara ini?" class="text-xs font-semibold text-red-700 hover:underline">Hapus</button>
                                 @endif
                             </div>
-                            <div class="grid gap-3 sm:grid-cols-2">
+                            <div class="grid gap-3.5 sm:grid-cols-2">
                                 <div>
-                                    <label class="mb-1 block text-sm font-medium text-stone-700" for="ev-type-{{ $i }}">Jenis</label>
-                                    <select id="ev-type-{{ $i }}" wire:model.live="data.events.{{ $i }}.type" class="block w-full rounded-lg border-stone-300 text-sm">
+                                    <label class="mb-1.5 block text-xs font-semibold tracking-wide text-ink-soft" for="ev-type-{{ $i }}">Jenis</label>
+                                    <select id="ev-type-{{ $i }}" wire:model.live="data.events.{{ $i }}.type" class="input-atelier">
                                         <option value="akad">Akad nikah</option>
                                         <option value="pemberkatan">Pemberkatan</option>
                                         <option value="resepsi">Resepsi</option>
@@ -150,8 +163,8 @@
                                     <x-field label="Mulai" type="time" model="data.events.{{ $i }}.time_start" />
                                     <x-field label="Selesai" type="time" model="data.events.{{ $i }}.time_end" />
                                     <div>
-                                        <label class="mb-1 block text-sm font-medium text-stone-700" for="ev-tz-{{ $i }}">Zona</label>
-                                        <select id="ev-tz-{{ $i }}" wire:model.live="data.events.{{ $i }}.timezone" class="block w-full rounded-lg border-stone-300 text-sm">
+                                        <label class="mb-1.5 block text-xs font-semibold tracking-wide text-ink-soft" for="ev-tz-{{ $i }}">Zona</label>
+                                        <select id="ev-tz-{{ $i }}" wire:model.live="data.events.{{ $i }}.timezone" class="input-atelier">
                                             <option>WIB</option><option>WITA</option><option>WIT</option>
                                         </select>
                                     </div>
@@ -167,53 +180,53 @@
                 {{-- ---------------- STEP 4: gallery ---------------- --}}
                 @if ($step === 4)
                     <div @if ($processing) wire:poll.2s @endif>
-                        <h2 class="text-lg font-semibold">Foto sampul</h2>
-                        <p class="text-sm text-stone-600">Tampil sebagai latar sampul dan gambar pratinjau saat link dibagikan (Open Graph).</p>
+                        <h2 class="font-serif text-2xl font-medium text-ink">Foto sampul</h2>
+                        <p class="mt-1 text-sm text-taupe">Tampil sebagai latar sampul dan gambar pratinjau WhatsApp (Open Graph).</p>
                         @php $cover = $mediaThumb($data['cover']['media'] ?? null); @endphp
-                        <div class="mt-3 flex items-center gap-4">
+                        <div class="mt-3 flex flex-wrap items-center gap-4">
                             @if ($cover)
                                 @if ($cover->isReady())
-                                    <img src="{{ $cover->url('thumb') }}" alt="Sampul" class="h-24 w-20 rounded-lg object-cover ring-1 ring-stone-200">
+                                    <img src="{{ $cover->url('thumb') }}" alt="Sampul" class="h-24 w-20 rounded-xl object-cover ring-1 ring-ink/10">
                                 @else
-                                    <span class="flex h-24 w-20 items-center justify-center rounded-lg bg-stone-100 text-xs text-stone-500">{{ $cover->status === 'failed' ? 'gagal' : 'proses…' }}</span>
+                                    <span class="flex h-24 w-20 items-center justify-center rounded-xl bg-linen text-xs text-taupe">{{ $cover->status === 'failed' ? 'gagal' : 'proses…' }}</span>
                                 @endif
-                                <button type="button" wire:click="deleteMedia('{{ $cover->id }}')" class="text-xs text-red-600 hover:underline">Hapus</button>
+                                <button type="button" wire:click="deleteMedia('{{ $cover->id }}')" class="text-xs font-semibold text-red-700 hover:underline">Hapus</button>
                             @endif
-                            <input type="file" wire:model="coverUpload" accept="image/jpeg,image/png,image/webp" class="text-sm file:mr-2 file:rounded-full file:border-0 file:bg-rose-100 file:px-3 file:py-1.5 file:text-rose-700">
+                            <input type="file" wire:model="coverUpload" accept="image/jpeg,image/png,image/webp" class="text-xs text-taupe file:mr-2.5 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-xs file:font-semibold file:text-paper">
                         </div>
-                        <div wire:loading wire:target="coverUpload" class="mt-1 text-xs text-amber-600">Mengunggah…</div>
-                        @error('coverUpload') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                        <div wire:loading wire:target="coverUpload" class="mt-1.5 text-xs text-amber-700">Mengunggah…</div>
+                        @error('coverUpload') <p class="mt-1 text-xs text-red-700">{{ $message }}</p> @enderror
 
-                        <hr class="my-6 border-stone-200">
+                        <hr class="my-6 border-ink/[0.08]">
 
                         <div class="flex items-center justify-between">
-                            <h2 class="text-lg font-semibold">Galeri</h2>
-                            <span class="text-xs text-stone-500">{{ $gallery->count() }} / {{ $features['max_photos'] }} foto</span>
+                            <h2 class="font-serif text-2xl font-medium text-ink">Galeri foto</h2>
+                            <span class="rounded-full bg-paper px-2.5 py-0.5 text-xs font-semibold tabular-nums text-taupe ring-1 ring-ink/[0.08]">{{ $gallery->count() }} / {{ $features['max_photos'] }}</span>
                         </div>
-                        <p class="text-sm text-stone-600">JPG/PNG/WebP maks. 8 MB per foto. Otomatis diubah ke WebP & diperkecil di latar belakang.</p>
-                        <label class="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-stone-300 p-6 text-center hover:border-rose-400">
-                            <span class="text-sm font-semibold text-rose-700">Pilih foto</span>
-                            <span class="text-xs text-stone-500">bisa pilih beberapa sekaligus</span>
+                        <p class="mt-1 text-sm text-taupe">JPG/PNG/WebP maks. 8 MB per foto. Otomatis dioptimasi ke WebP agar ringan dibuka di HP tamu.</p>
+                        <label class="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-ink/25 bg-paper px-4 py-7 text-center transition hover:border-wine hover:bg-wine-soft/40">
+                            <span class="text-sm font-semibold text-wine">Pilih foto galeri</span>
+                            <span class="mt-0.5 text-xs text-taupe">Bisa pilih beberapa foto sekaligus</span>
                             <input type="file" class="sr-only" wire:model="galleryUploads" multiple accept="image/jpeg,image/png,image/webp">
                         </label>
-                        <div wire:loading wire:target="galleryUploads" class="mt-2 text-xs text-amber-600">Mengunggah…</div>
-                        @error('galleryUploads') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
-                        @error('galleryUploads.*') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                        <div wire:loading wire:target="galleryUploads" class="mt-2 text-xs text-amber-700">Mengunggah…</div>
+                        @error('galleryUploads') <p class="mt-1 text-xs text-red-700">{{ $message }}</p> @enderror
+                        @error('galleryUploads.*') <p class="mt-1 text-xs text-red-700">{{ $message }}</p> @enderror
 
-                        <ul class="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
+                        <ul class="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3">
                             @foreach ($gallery as $photo)
-                                <li wire:key="g-{{ $photo->id }}" class="group relative overflow-hidden rounded-lg bg-stone-100 ring-1 ring-stone-200">
+                                <li wire:key="g-{{ $photo->id }}" class="group relative overflow-hidden rounded-xl bg-linen ring-1 ring-ink/10">
                                     @if ($photo->isReady())
                                         <img src="{{ $photo->url('thumb') }}" alt="Foto {{ $loop->iteration }}" class="aspect-square w-full object-cover" loading="lazy">
                                     @else
-                                        <div class="flex aspect-square items-center justify-center text-xs text-stone-500">{{ $photo->status === 'failed' ? 'Gagal diproses' : 'Mengoptimasi…' }}</div>
+                                        <div class="flex aspect-square items-center justify-center text-xs text-taupe">{{ $photo->status === 'failed' ? 'Gagal' : 'Optimasi…' }}</div>
                                     @endif
-                                    <div class="absolute inset-x-0 bottom-0 flex justify-between bg-black/50 p-1 text-white opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
+                                    <div class="absolute inset-x-0 bottom-0 flex justify-between bg-ink/70 p-1 text-white opacity-100 sm:opacity-0 sm:transition sm:group-hover:opacity-100">
                                         <span class="flex gap-1">
-                                            <button type="button" wire:click="moveMedia('{{ $photo->id }}', -1)" class="rounded px-1.5 hover:bg-white/20" aria-label="Geser kiri">&larr;</button>
-                                            <button type="button" wire:click="moveMedia('{{ $photo->id }}', 1)" class="rounded px-1.5 hover:bg-white/20" aria-label="Geser kanan">&rarr;</button>
+                                            <button type="button" wire:click="moveMedia('{{ $photo->id }}', -1)" class="rounded px-1.5 py-0.5 text-xs hover:bg-white/20" aria-label="Geser kiri">&larr;</button>
+                                            <button type="button" wire:click="moveMedia('{{ $photo->id }}', 1)" class="rounded px-1.5 py-0.5 text-xs hover:bg-white/20" aria-label="Geser kanan">&rarr;</button>
                                         </span>
-                                        <button type="button" wire:click="deleteMedia('{{ $photo->id }}')" class="rounded px-1.5 hover:bg-red-500" aria-label="Hapus foto">&times;</button>
+                                        <button type="button" wire:click="deleteMedia('{{ $photo->id }}')" class="rounded px-1.5 py-0.5 text-xs hover:bg-red-600" aria-label="Hapus foto">&times;</button>
                                     </div>
                                 </li>
                             @endforeach
@@ -223,59 +236,59 @@
 
                 {{-- ---------------- STEP 5: music ---------------- --}}
                 @if ($step === 5)
-                    <h2 class="text-lg font-semibold">Musik latar</h2>
+                    <h2 class="font-serif text-2xl font-medium text-ink">Musik latar</h2>
                     @if (! $features['music'])
-                        <p class="rounded-lg bg-amber-50 p-4 text-sm text-amber-800">Paket Anda tidak menyertakan musik latar.</p>
+                        <p class="rounded-2xl bg-gold-soft p-4 text-sm text-ink ring-1 ring-gold/30">Paket Anda tidak menyertakan musik latar.</p>
                     @else
-                        <p class="text-sm text-stone-600">MP3 maks. 10 MB. Musik diputar setelah tamu menekan "Buka Undangan" (browser tidak mengizinkan autoplay).</p>
+                        <p class="text-sm text-taupe">MP3 maks. 10 MB. Musik otomatis mulai saat tamu mengetuk "Buka Undangan".</p>
                         @php $music = $mediaThumb($data['music']['media'] ?? null); @endphp
                         @if ($music)
-                            <div class="flex flex-wrap items-center gap-3 rounded-xl bg-stone-50 p-3">
-                                <audio controls preload="none" src="{{ $music->url() }}" class="h-10"></audio>
-                                <button type="button" wire:click="deleteMedia('{{ $music->id }}')" class="text-xs text-red-600 hover:underline">Hapus</button>
+                            <div class="flex flex-wrap items-center gap-3 rounded-2xl bg-paper p-3.5 ring-1 ring-ink/[0.06]">
+                                <audio controls preload="none" src="{{ $music->url() }}" class="h-10 max-w-full"></audio>
+                                <button type="button" wire:click="deleteMedia('{{ $music->id }}')" class="text-xs font-semibold text-red-700 hover:underline">Hapus</button>
                             </div>
                         @endif
-                        <input type="file" wire:model="musicUpload" accept="audio/mpeg,.mp3" class="text-sm file:mr-2 file:rounded-full file:border-0 file:bg-rose-100 file:px-3 file:py-1.5 file:text-rose-700">
-                        <div wire:loading wire:target="musicUpload" class="text-xs text-amber-600">Mengunggah…</div>
-                        @error('musicUpload') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
+                        <input type="file" wire:model="musicUpload" accept="audio/mpeg,.mp3" class="w-full text-xs text-taupe file:mr-2.5 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-xs file:font-semibold file:text-paper">
+                        <div wire:loading wire:target="musicUpload" class="text-xs text-amber-700">Mengunggah…</div>
+                        @error('musicUpload') <p class="text-xs text-red-700">{{ $message }}</p> @enderror
                         <x-field label="Judul lagu (opsional)" model="data.music.title" maxlength="100" />
                     @endif
                 @endif
 
                 {{-- ---------------- STEP 6: envelope ---------------- --}}
                 @if ($step === 6)
-                    <h2 class="text-lg font-semibold">Amplop digital</h2>
+                    <h2 class="font-serif text-2xl font-medium text-ink">Amplop digital</h2>
                     @if (! $features['envelope'])
-                        <p class="rounded-lg bg-amber-50 p-4 text-sm text-amber-800">Amplop digital tersedia di paket Premium. Anda tetap bisa mengisinya sekarang.</p>
+                        <p class="rounded-2xl bg-gold-soft p-4 text-sm text-ink ring-1 ring-gold/30">Amplop digital aktif pada paket <strong>Premium</strong>. Anda tetap dapat mengisinya terlebih dahulu.</p>
                     @endif
                     <x-field label="Kalimat pengantar (opsional)" type="textarea" model="data.envelope.intro" maxlength="400" />
                     <div class="flex items-center justify-between">
-                        <span class="text-sm font-semibold">Rekening / e-wallet</span>
-                        <button type="button" wire:click="addAccount" class="rounded-lg bg-stone-900 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-40" @disabled(count($data['envelope']['accounts'] ?? []) >= 4)>+ Tambah</button>
+                        <span class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">Rekening / e-wallet</span>
+                        <button type="button" wire:click="addAccount" class="btn-ink !min-h-[36px] !px-3.5 !py-1 !text-xs" @disabled(count($data['envelope']['accounts'] ?? []) >= 4)>+ Tambah</button>
                     </div>
                     @foreach ($data['envelope']['accounts'] ?? [] as $i => $acc)
-                        <div wire:key="acc-{{ $i }}" class="grid gap-3 rounded-xl bg-stone-50 p-4 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end">
+                        <div wire:key="acc-{{ $i }}" class="grid gap-3 rounded-2xl bg-paper p-4 ring-1 ring-ink/[0.06] sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end">
                             <x-field label="Bank / e-wallet" model="data.envelope.accounts.{{ $i }}.bank" placeholder="BCA" maxlength="40" />
                             <x-field label="Nomor" model="data.envelope.accounts.{{ $i }}.number" inputmode="numeric" maxlength="40" />
                             <x-field label="Atas nama" model="data.envelope.accounts.{{ $i }}.holder" maxlength="80" />
-                            <button type="button" wire:click="removeAccount({{ $i }})" class="mb-1 text-xs text-red-600 hover:underline">Hapus</button>
+                            <button type="button" wire:click="removeAccount({{ $i }})" class="mb-2 text-left text-xs font-semibold text-red-700 hover:underline">Hapus</button>
                         </div>
                     @endforeach
                     <div>
-                        <span class="mb-1 block text-sm font-semibold">QRIS (opsional)</span>
+                        <span class="mb-1.5 block text-xs font-semibold tracking-wide text-ink-soft">QRIS (opsional)</span>
                         @php $qris = $mediaThumb($data['envelope']['qris'] ?? null); @endphp
-                        <div class="flex items-center gap-3" @if ($qris && ! $qris->isReady()) wire:poll.2s @endif>
+                        <div class="flex flex-wrap items-center gap-3" @if ($qris && ! $qris->isReady()) wire:poll.2s @endif>
                             @if ($qris)
                                 @if ($qris->isReady())
-                                    <img src="{{ $qris->url('thumb') }}" alt="QRIS" class="h-20 w-20 rounded-lg object-cover ring-1 ring-stone-200">
+                                    <img src="{{ $qris->url('thumb') }}" alt="QRIS" class="h-20 w-20 rounded-xl object-cover ring-1 ring-ink/10">
                                 @else
-                                    <span class="text-xs text-stone-500">proses…</span>
+                                    <span class="text-xs text-taupe">proses…</span>
                                 @endif
-                                <button type="button" wire:click="deleteMedia('{{ $qris->id }}')" class="text-xs text-red-600 hover:underline">Hapus</button>
+                                <button type="button" wire:click="deleteMedia('{{ $qris->id }}')" class="text-xs font-semibold text-red-700 hover:underline">Hapus</button>
                             @endif
-                            <input type="file" wire:model="qrisUpload" accept="image/jpeg,image/png,image/webp" class="text-sm file:mr-2 file:rounded-full file:border-0 file:bg-rose-100 file:px-3 file:py-1.5 file:text-rose-700">
+                            <input type="file" wire:model="qrisUpload" accept="image/jpeg,image/png,image/webp" class="text-xs text-taupe file:mr-2.5 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-xs file:font-semibold file:text-paper">
                         </div>
-                        @error('qrisUpload') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                        @error('qrisUpload') <p class="mt-1 text-xs text-red-700">{{ $message }}</p> @enderror
                     </div>
                     <x-field label="Alamat kirim kado (opsional)" type="textarea" model="data.envelope.address" maxlength="300" />
                 @endif
@@ -283,15 +296,15 @@
                 {{-- ---------------- STEP 7: sections & look ---------------- --}}
                 @if ($step === 7)
                     <div>
-                        <h2 class="text-lg font-semibold">Tampilkan bagian</h2>
+                        <h2 class="font-serif text-2xl font-medium text-ink">Bagian yang ditampilkan</h2>
                         <div class="mt-3 grid gap-2 sm:grid-cols-2">
                             @foreach ($sectionsMeta as $key => $meta)
                                 @php
                                     $locked = ($key === 'music' && ! $features['music']) || ($key === 'envelope' && ! $features['envelope']);
                                 @endphp
-                                <label class="flex items-center justify-between gap-3 rounded-xl bg-stone-50 px-4 py-3">
-                                    <span class="text-sm font-medium">{{ $meta['label'] ?? $key }} @if ($locked)<span class="ml-1 text-xs text-amber-700">(Premium)</span>@endif</span>
-                                    <input type="checkbox" wire:model.live="data.sections.{{ $key }}" class="h-5 w-5 rounded border-stone-300 text-rose-600 focus:ring-rose-500">
+                                <label class="flex min-h-[46px] cursor-pointer items-center justify-between gap-3 rounded-xl bg-paper px-4 py-2.5 ring-1 ring-ink/[0.06]">
+                                    <span class="text-sm font-medium text-ink">{{ $meta['label'] ?? $key }} @if ($locked)<span class="ml-1 text-xs font-semibold text-gold">(Premium)</span>@endif</span>
+                                    <input type="checkbox" wire:model.live="data.sections.{{ $key }}" class="h-5 w-5 rounded border-ink/25 text-wine focus:ring-wine">
                                 </label>
                             @endforeach
                         </div>
@@ -302,13 +315,21 @@
                         <x-field label="Kalimat penutup (opsional)" type="textarea" model="data.closing.text" maxlength="600" />
                     </div>
                     <div>
-                        <h2 class="text-lg font-semibold">Ganti template</h2>
-                        <div class="mt-3 grid grid-cols-3 gap-3">
+                        <h2 class="font-serif text-2xl font-medium text-ink">Ganti desain template</h2>
+                        <p class="mt-0.5 text-xs text-taupe">Data yang sudah diisi tidak akan hilang saat berganti template.</p>
+                        <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                             @foreach ($templates as $tpl)
                                 <button type="button" wire:click="changeTemplate('{{ $tpl->component }}')" wire:key="ct-{{ $tpl->component }}"
-                                        @class(['overflow-hidden rounded-xl text-left ring-2 transition', 'ring-rose-500' => $tpl->id === $invitation->template_id, 'ring-transparent hover:ring-stone-300' => $tpl->id !== $invitation->template_id])>
-                                    <img src="{{ $tpl->thumbnailUrl() }}" alt="" class="aspect-[3/4] w-full object-cover" loading="lazy">
-                                    <span class="block px-2 py-1 text-xs font-medium">{{ $tpl->name }} @if ($tpl->is_premium)<span class="text-amber-600">★</span>@endif</span>
+                                        @class([
+                                            'group relative overflow-hidden rounded-2xl bg-paper text-left transition',
+                                            'ring-2 ring-wine shadow-sm' => $tpl->id === $invitation->template_id,
+                                            'ring-1 ring-ink/10 hover:ring-ink/30' => $tpl->id !== $invitation->template_id,
+                                        ])>
+                                    <img src="{{ $tpl->thumbnailUrl() }}" alt="" width="300" height="400" class="aspect-[3/4] w-full object-cover" loading="lazy">
+                                    @if ($tpl->is_premium)
+                                        <span class="badge-premium absolute left-2 top-2 !px-2 !py-0.5 !text-[10px]">Premium</span>
+                                    @endif
+                                    <span class="block truncate px-2.5 py-2 text-xs font-semibold text-ink">{{ $tpl->name }}</span>
                                 </button>
                             @endforeach
                         </div>
@@ -316,18 +337,20 @@
                 @endif
             </div>
 
-            <div class="mt-4 flex justify-between">
-                <button type="button" wire:click="goTo({{ $step - 1 }})" @disabled($step === 1) class="rounded-lg px-4 py-2 text-sm font-semibold ring-1 ring-stone-200 hover:bg-white disabled:opacity-40">&larr; Sebelumnya</button>
+            {{-- Desktop step navigation --}}
+            <div class="mt-5 hidden justify-between lg:flex">
+                <button type="button" wire:click="goTo({{ $step - 1 }})" @disabled($step === 1) class="btn-outline !min-h-[42px]">&larr; Sebelumnya</button>
                 @if ($step < count($steps))
-                    <button type="button" wire:click="goTo({{ $step + 1 }})" class="rounded-lg bg-stone-900 px-4 py-2 text-sm font-semibold text-white">Berikutnya &rarr;</button>
+                    <button type="button" wire:click="goTo({{ $step + 1 }})" class="btn-ink !min-h-[42px]">Berikutnya &rarr;</button>
                 @else
-                    <a href="{{ route('invitations.guests', $invitation) }}" class="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white">Lanjut: Daftar Tamu &rarr;</a>
+                    <a href="{{ route('invitations.guests', $invitation) }}" class="btn-wine !min-h-[42px]">Lanjut: Daftar Tamu &rarr;</a>
                 @endif
             </div>
         </div>
 
-        {{-- ============================== LIVE PREVIEW ============================== --}}
-        <aside class="lg:sticky lg:top-20 lg:self-start" wire:ignore
+        {{-- ============================== SINGLE LIVE PREVIEW (Desktop Sticky / Mobile Full-Screen Sheet) ============================== --}}
+        <aside wire:ignore
+               :class="mobilePreview ? 'fixed inset-0 z-50 flex h-[100dvh] flex-col bg-paper' : 'hidden lg:sticky lg:top-20 lg:block lg:self-start'"
                x-data="{
                    timer: null,
                    loading: false,
@@ -340,14 +363,42 @@
                    }
                }"
                @preview-refresh.window="refresh()">
-            <div class="mb-2 flex items-center justify-between text-xs text-stone-500">
-                <span class="font-semibold uppercase tracking-wide">Pratinjau langsung</span>
-                <span x-show="loading" x-cloak class="text-amber-600">memuat…</span>
-                <a href="{{ $previewUrl }}" target="_blank" rel="noopener" class="hover:text-stone-800">Buka di tab baru &#8599;&#xFE0E;</a>
+            <div class="flex items-center justify-between border-b border-ink/[0.08] bg-paper px-4 py-3 text-xs text-taupe lg:mb-2 lg:border-0 lg:bg-transparent lg:px-0 lg:py-0">
+                <span class="font-semibold uppercase tracking-[0.16em] text-ink">Pratinjau langsung</span>
+                <div class="flex items-center gap-3">
+                    <span x-show="loading" x-cloak class="font-medium text-amber-700">memuat…</span>
+                    <a href="{{ $previewUrl }}" target="_blank" rel="noopener" class="font-medium hover:text-ink">Tab baru &#8599;&#xFE0E;</a>
+                    <button type="button" @click="mobilePreview = false"
+                            class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-ink ring-1 ring-ink/15 lg:hidden"
+                            aria-label="Tutup pratinjau">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+                    </button>
+                </div>
             </div>
-            <div class="mx-auto h-[720px] max-h-[80vh] w-[375px] max-w-full overflow-hidden rounded-[2.2rem] bg-white shadow-2xl ring-8 ring-stone-900">
+            <div class="flex-1 overflow-hidden bg-white lg:mx-auto lg:h-[720px] lg:max-h-[80vh] lg:w-[386px] lg:max-w-full lg:flex-none lg:rounded-[2.2rem] lg:shadow-2xl lg:ring-[10px] lg:ring-[#120f0d]">
                 <iframe x-ref="frame" src="{{ $previewUrl }}" title="Pratinjau undangan" class="h-full w-full border-0" @load="loading = false"></iframe>
             </div>
         </aside>
+    </div>
+
+    {{-- Mobile sticky bottom bar: Prev + 1-tap Live Preview + Next --}}
+    <div class="fixed inset-x-0 bottom-0 z-30 border-t border-ink/[0.08] bg-white/95 px-3 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-sm lg:hidden">
+        <div class="mx-auto flex max-w-lg items-center gap-2">
+            <button type="button" wire:click="goTo({{ $step - 1 }})" @disabled($step === 1)
+                    class="inline-flex h-11 w-11 flex-none items-center justify-center rounded-full bg-paper text-ink ring-1 ring-ink/[0.12] disabled:opacity-35"
+                    aria-label="Langkah sebelumnya">
+                &larr;
+            </button>
+            <button type="button" @click="mobilePreview = true"
+                    class="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-linen text-xs font-semibold text-ink ring-1 ring-ink/10 active:scale-[0.98]">
+                <svg class="h-4 w-4 text-wine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                Pratinjau
+            </button>
+            @if ($step < count($steps))
+                <button type="button" wire:click="goTo({{ $step + 1 }})" class="btn-ink !min-h-[44px] flex-1 !px-4 !text-xs">Berikutnya &rarr;</button>
+            @else
+                <a href="{{ route('invitations.guests', $invitation) }}" class="btn-wine !min-h-[44px] flex-1 !px-4 !text-xs">Daftar Tamu &rarr;</a>
+            @endif
+        </div>
     </div>
 </div>
